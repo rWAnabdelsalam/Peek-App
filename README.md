@@ -4,12 +4,13 @@
 
 Peek turns a confusing event program (a PDF, a poster photo or a screenshot) into a clear view of what you can still catch, when, and where. It reads the program on your iPhone with Apple's on-device model, checks every session against the printed text, and puts your next session on the Lock Screen.
 
-<!-- Replace with real captures. -->
-| Home | Review | Lock Screen |
-|---|---|---|
-| `docs/media/home.png` | `docs/media/review.png` | `docs/media/lock-screen.png` |
+**Watch the 20-second launch video:** [docs/media/Peek-launch-video-sound.mp4](docs/media/Peek-launch-video-sound.mp4)
 
-Demo GIF: `docs/media/demo.gif`
+| Import | Check | Go |
+|---|---|---|
+| <img src="docs/media/launch-shots/1-import.png" width="240" alt="Import screen: photos, scan, PDF or sample"> | <img src="docs/media/launch-shots/2-review.png" width="240" alt="Review screen with a room conflict to pick"> | <img src="docs/media/launch-shots/4-home.png" width="240" alt="Home with the next session as a ticket and a countdown"> |
+
+**Try it:** Peek isn't on the App Store yet. To run it on your own iPhone, follow [Build and run](#9-build-and-run). A free Apple ID is enough; the install lasts 7 days.
 
 ## 1. The problem
 
@@ -112,10 +113,12 @@ Device: · iOS version: · Date:
 
 ## 9. Build and run
 
-Requirements: Xcode 26 or later, iOS 26 or later. Apple Intelligence on the device for extraction.
+Requirements: a Mac with Xcode 26 or later, an iPhone on iOS 26 or later, and a free Apple ID. Apple Intelligence on the iPhone is needed for reading programs; everything else works without it.
+
+On your iPhone, turn on Developer Mode (Settings > Privacy & Security). After the first install, trust your Apple ID in Settings > General > VPN & Device Management. With a free Apple ID the app stops opening after 7 days; run it again from Xcode to renew it.
 
 1. Open `Peek.xcodeproj`.
-2. Set your team for the `Peek` and `PeekWidgetExtension` targets. To change bundle IDs, edit `PEEK_BUNDLE_PREFIX` in `scripts/gen_pbxproj.py` and run `python3 scripts/gen_pbxproj.py`.
+2. Set your team (your Apple ID) for the `Peek` and `PeekWidgetExtension` targets. Bundle IDs must be unique to you, so on a free team change the prefix first. To change bundle IDs, edit `PEEK_BUNDLE_PREFIX` in `scripts/gen_pbxproj.py` and run `python3 scripts/gen_pbxproj.py`.
 3. Run the `Peek` scheme.
 
 Tests:
@@ -131,3 +134,15 @@ TEST_RUNNER_PEEK_MODEL_TESTS=1 xcodebuild test -project Peek.xcodeproj -scheme P
 ```
 
 After adding UI strings, build once, then run `python3 scripts/sync_strings.py <DerivedData path>` to update the string catalogs. It lists any key that still needs Arabic.
+
+### Launch video
+
+The video is rendered in code: SwiftUI draws each frame and AVFoundation encodes it, and the soundtrack is synthesized in Swift (no samples). From the repo root:
+
+```bash
+swiftc -O -swift-version 5 scripts/launch_video/LaunchVideo.swift -o /tmp/peek-video && /tmp/peek-video docs/media/launch-shots /tmp/Peek-launch-video.mp4
+```
+
+```bash
+swiftc -O -swift-version 5 scripts/launch_video/Soundtrack.swift -o /tmp/peek-sound && /tmp/peek-sound /tmp/Peek-launch-video.mp4 docs/media/Peek-launch-video-sound.mp4
+```

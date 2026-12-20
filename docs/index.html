@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peek: every program, made clear</title>
+<meta name="description" content="Peek turns any event program into a clear view of what's next and where. On-device Apple Intelligence for iPhone.">
+<style>
+  :root { --blue:#0028EE; --soft:#DCE2FF; --text:#111318; --muted:#6B7080; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif; color:var(--text);
+         min-height:100vh; background:radial-gradient(circle at 85% 0%, #F1D9FF 0, transparent 45%),
+         linear-gradient(160deg, #C7D2FF 0%, #ECE9FF 45%, #F7F8FC 100%); background-attachment:fixed; }
+  main { max-width:1040px; margin:0 auto; padding:64px 24px 80px; }
+  .logo { width:120px; height:auto; color:var(--blue); }
+  h1 { font-size:clamp(40px,7vw,76px); letter-spacing:-0.03em; line-height:1.02; margin:28px 0 16px; }
+  h1 span { color:var(--blue); }
+  p.lede { font-size:clamp(18px,2.4vw,24px); color:var(--muted); max-width:640px; line-height:1.4; }
+  video { width:100%; border-radius:28px; margin:40px 0; box-shadow:0 40px 80px rgba(42,59,217,.18); background:#fff; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; }
+  a.pill { display:inline-flex; align-items:center; gap:10px; padding:16px 24px; border-radius:999px; font-weight:600;
+           text-decoration:none; font-size:18px; }
+  a.primary { background:var(--blue); color:#fff; }
+  a.quiet { background:rgba(255,255,255,.7); color:var(--blue); border:1px solid #fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:48px; }
+  .card { background:rgba(255,255,255,.65); border:1px solid rgba(255,255,255,.9); border-radius:26px; padding:24px; backdrop-filter:blur(20px); }
+  .card b { display:inline-block; color:var(--blue); background:var(--soft); border-radius:999px; padding:4px 12px; font-size:14px; margin-bottom:12px; }
+  .card h3 { font-size:22px; letter-spacing:-0.01em; margin-bottom:6px; }
+  .card p { color:var(--muted); line-height:1.45; }
+  footer { margin-top:56px; color:var(--muted); font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.svg" alt="Peek">
+  <h1>Every program,<br>made <span>clear.</span></h1>
+  <p class="lede">Turn a PDF, a poster photo or a screenshot of an event program into what you can still catch, when and where. Read on your iPhone by Apple Intelligence. Nothing leaves your phone.</p>
+  <video src="media/Peek-launch-video-sound.mp4" controls playsinline preload="metadata" poster="media/video-poster.png"></video>
+  <div class="row">
+    <a class="pill primary" href="https://github.com/REPLACE_USER/peek">View the code on GitHub</a>
+    <a class="pill quiet" href="https://github.com/REPLACE_USER/peek#9-build-and-run">Run it on your iPhone</a>
+  </div>
+  <div class="grid">
+    <div class="card"><b>01 Import</b><h3>Snap it or drop it</h3><p>Photos, camera scans and PDFs. Several pages are read together.</p></div>
+    <div class="card"><b>02 Check</b><h3>You have the last word</h3><p>The model reads, Swift decides. Anything unclear is marked "Check this" with the original line.</p></div>
+    <div class="card"><b>03 Go</b><h3>What's next, and where</h3><p>Your next session as a ticket, with a live countdown, the room and the day.</p></div>
+    <div class="card"><b>04 Remind</b><h3>A nudge before it starts</h3><p>Reminders, a Lock Screen Live Activity and a Home Screen widget. No account.</p></div>
+  </div>
+  <footer>Peek is a SwiftUI app for iOS 26. It isn't on the App Store yet.</footer>
+</main>
+</body>
+</html>
