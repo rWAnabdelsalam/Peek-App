@@ -16,7 +16,7 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 | 8 | Privacy manifest, security hardening, prompt-injection test, delete data | Done |
 | 9 | Design polish and accessibility | Done |
 | 10 | Evaluation harness, user-test timer, CSV | Done |
-| 11 | README, APP_STORE.md, cleanup (App Clip only if approved) | Next |
+| 11 | README, APP_STORE.md, cleanup (App Clip only if approved) | Done (App Clip not built: needs approval) |
 
 ## How to build and test
 
@@ -66,6 +66,8 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 - **Previews:** every screen has a `#Preview` using `PreviewData` (sample program in an in-memory store), debug builds only.
 
 - **Evaluation (M10, debug builds):** Settings > Developer > Evaluation runs every bundled `eval-*` program (`Peek/Resources/EvalSamples/`) through the real import and extraction pipeline and reports sessions found, matches to the optional `eval-*.truth.json` (title, day, start, room; `Logic/Evaluation.swift`), "Check this", conflicts, rejected, first-try validity and seconds, with CSV export. Settings > Developer > User Test Timer times "Find your next session" with the PDF or with Peek per participant code; trials stay on the iPhone (`EvaluationStore`, complete file protection), export as CSV, and are wiped by Delete All Data. No results are recorded anywhere in the repo: the only sample is synthetic. Format: `docs/EVALUATION.md`.
+
+- **Docs (M11):** `README.md` (10 sections, Mermaid diagram, blank results tables), `APP_STORE.md` (enrollment, App Store Connect, privacy label, screenshots, draft listing, TestFlight, checklist, icon variants via Icon Composer). `ITSAppUsesNonExemptEncryption = NO` set.
 
 ## Needs the user
 
