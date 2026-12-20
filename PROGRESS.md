@@ -8,8 +8,8 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 |---|-----------|-------|
 | 1 | Project, targets, design system, icon, onboarding, availability screens | Done |
 | 2 | Import (Photos, camera, Files, PDF), PDFKit + Vision text, debug lines view | Done |
-| 3 | @Generable extraction, Logic parsing/validation + tests, retry, chunking | Next |
-| 4 | Review, SwiftData, Home Now/Next, Session detail, My Plan | |
+| 3 | @Generable extraction, Logic parsing/validation + tests, retry, chunking | Done |
+| 4 | Review, SwiftData, Home Now/Next, Session detail, My Plan | Next |
 | 5 | `.peek` export/import, schema validation, ShareLink, QR | |
 | 6 | Notifications, widget, Live Activity, App Intents | |
 | 7 | Ask Peek with tool calling + tests | |
@@ -37,6 +37,10 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 
 - **Import (M2):** Photos picker (no library permission), VisionKit document camera, `.fileImporter` (PDF, image, `.peek`), bundled sample (`Resources/Samples/SampleProgram.txt`). PDFs use embedded text and fall back to Vision OCR when a page has under 20 characters. Rows are rebuilt from bounding boxes in `Logic/LineGrouper.swift` (columns joined with `  |  `, Arabic rows read right to left). Limits in `Services/ImportLimits.swift`: 25 MB, 40 PDF pages, 12 photos, 1 MB `.peek`.
 - **Opening from other apps:** the app declares document types for PDF, images and `.peek`, so "Open in Peek" appears in Files, WhatsApp and Mail.
+
+- **Extraction (M3):** `Models/ExtractedProgram.swift` (@Generable, everything "as printed"), `Services/ExtractionService.swift` (`FoundationModelsExtractor`, `ExtractionPipeline`, `FakeExtractor` for tests/UI tests only). The pipeline checks availability and Arabic support, chunks (`Chunker`, ~2,800 chars, splits in half on context overflow), validates in Swift, retries a chunk once with a correction naming each failure, merges duplicates.
+- **Swift decides (Logic/):** `TimeParser` (12/24 h, Arabic-Indic digits, ص/م/صباحاً/مساءً, ranges, dates, "Day 2"/"اليوم الثاني"/weekdays), `EventContext` (event time zone, calendar-based dates), `ExtractionValidator` (cited lines must exist; title and start time must be in them; rooms/speakers not in the text are dropped and flagged; more than one room or start time is a conflict; hours 1–7 without AM/PM, low OCR confidence, unknown day, dates outside the event, end before start, >12 h are "Check this").
+- **Prompt injection:** the model is told program text is content. Swift also rejects any session that cites a line reading like instructions (`InjectionGuard`). Found by the test: an injected line that itself printed a title and time passed the plain checks.
 
 ## Needs the user
 

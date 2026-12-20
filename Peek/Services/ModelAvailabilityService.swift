@@ -2,7 +2,7 @@ import Foundation
 import FoundationModels
 
 /// Whether Apple's on-device model can be used right now, and why not.
-enum ModelStatus: Equatable, Sendable {
+nonisolated enum ModelStatus: Equatable, Sendable {
     case available
     case deviceNotEligible
     case appleIntelligenceNotEnabled

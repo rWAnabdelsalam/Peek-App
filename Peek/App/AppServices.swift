@@ -8,10 +8,12 @@ import UniformTypeIdentifiers
 final class AppServices {
     let availability: any ModelAvailabilityChecking
     let importer: any ImportServicing
+    let extraction: ExtractionPipeline
 
-    init(availability: any ModelAvailabilityChecking, importer: any ImportServicing) {
+    init(availability: any ModelAvailabilityChecking, importer: any ImportServicing, extractor: any ProgramExtracting) {
         self.availability = availability
         self.importer = importer
+        self.extraction = ExtractionPipeline(extractor: extractor, availability: availability)
     }
 
     /// True when launched by UI tests (`-uiTesting`).
@@ -21,7 +23,9 @@ final class AppServices {
         let ocr = OCRService()
         return AppServices(
             availability: isUITesting ? FakeModelAvailability() : ModelAvailabilityService(),
-            importer: ImportService(ocr: ocr, pdf: PDFTextService(ocr: ocr))
+            importer: ImportService(ocr: ocr, pdf: PDFTextService(ocr: ocr)),
+            // UI tests never call the real model: the fake reads the bundled sample's simple format.
+            extractor: isUITesting ? FakeExtractor() : FoundationModelsExtractor()
         )
     }
 
