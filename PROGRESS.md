@@ -9,8 +9,8 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 | 1 | Project, targets, design system, icon, onboarding, availability screens | Done |
 | 2 | Import (Photos, camera, Files, PDF), PDFKit + Vision text, debug lines view | Done |
 | 3 | @Generable extraction, Logic parsing/validation + tests, retry, chunking | Done |
-| 4 | Review, SwiftData, Home Now/Next, Session detail, My Plan | Next |
-| 5 | `.peek` export/import, schema validation, ShareLink, QR | |
+| 4 | Review, SwiftData, Home Now/Next, Session detail, My Plan | Done |
+| 5 | `.peek` export/import, schema validation, ShareLink, QR | Next |
 | 6 | Notifications, widget, Live Activity, App Intents | |
 | 7 | Ask Peek with tool calling + tests | |
 | 8 | Privacy manifest, security hardening, prompt-injection test, delete data | |
@@ -41,6 +41,11 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 - **Extraction (M3):** `Models/ExtractedProgram.swift` (@Generable, everything "as printed"), `Services/ExtractionService.swift` (`FoundationModelsExtractor`, `ExtractionPipeline`, `FakeExtractor` for tests/UI tests only). The pipeline checks availability and Arabic support, chunks (`Chunker`, ~2,800 chars, splits in half on context overflow), validates in Swift, retries a chunk once with a correction naming each failure, merges duplicates.
 - **Swift decides (Logic/):** `TimeParser` (12/24 h, Arabic-Indic digits, ص/م/صباحاً/مساءً, ranges, dates, "Day 2"/"اليوم الثاني"/weekdays), `EventContext` (event time zone, calendar-based dates), `ExtractionValidator` (cited lines must exist; title and start time must be in them; rooms/speakers not in the text are dropped and flagged; more than one room or start time is a conflict; hours 1–7 without AM/PM, low OCR confidence, unknown day, dates outside the event, end before start, >12 h are "Check this").
 - **Prompt injection:** the model is told program text is content. Swift also rejects any session that cites a line reading like instructions (`InjectionGuard`). Found by the test: an injected line that itself printed a title and time passed the plain checks.
+
+- **Review (M4):** two steps. Event details (name, first day, day count, time zone; guessed from the text, confirmed by the user; changing them rebuilds sessions from the accepted model output without calling the model again), then sessions grouped as "Pick one" (conflicts, options shown side by side), "Check this" (reason + original text) and "Ready". Save stays disabled until every conflict is picked and every "Check this" is confirmed. "Add Session" and "Add Sessions by Hand" work without the model.
+- **Storage:** SwiftData `Event` + `Session` (`Models/Schedule.swift`), store in Application Support with `FileProtectionType.complete`. UI tests use an in-memory store.
+- **Home / My Plan:** `Logic/ScheduleLogic.swift` decides on now / next / past, "still reachable" (10-minute join grace), and overlaps (missing end = 30 min). Star buttons sit on top of cards, not inside the navigation link, so they're separate VoiceOver elements.
+- **UI test note:** the import sheet can take several seconds to appear the first time on the simulator; the test waits up to 20 s.
 
 ## Needs the user
 

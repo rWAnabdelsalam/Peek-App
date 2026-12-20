@@ -35,18 +35,40 @@ struct ImportView: View {
         case .idle:
             sourcePicker(model)
         case .reading:
-            VStack(spacing: 16) {
-                ProgressView()
-                Text("Reading the program on your iPhone…")
+            progress("Reading the program on your iPhone…")
+        case .extracting:
+            progress("Finding sessions with Apple Intelligence…")
+        case .review(let review):
+            ReviewView(model: review) { dismiss() }
+                .toolbar {
+                    #if DEBUG
+                    ToolbarItem(placement: .topBarTrailing) {
+                        NavigationLink("Lines") { RecognizedLinesView(lines: review.lines) }
+                    }
+                    #endif
+                }
+        case .unavailable(let status, let lines):
+            ScrollView {
+                AvailabilityView(status: status, onRetry: { Task { await model.extract(lines) } },
+                                 onAddManually: { model.addByHand(lines) })
+                    .padding()
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        case .read(let lines):
-            RecognizedLinesView(lines: lines)
-        case .failed(let message):
+        case .failed(let message, let lines):
             EmptyStateView(title: "Couldn't import", message: LocalizedStringKey(message)) {
-                Button("Try Again") { model.reset() }.buttonStyle(.glassProminent)
+                HStack {
+                    Button("Try Again") { model.reset() }.buttonStyle(.glass)
+                    Button("Add Sessions by Hand") { model.addByHand(lines) }.buttonStyle(.glassProminent)
+                }
             }
         }
+    }
+
+    private func progress(_ text: LocalizedStringKey) -> some View {
+        VStack(spacing: 16) {
+            ProgressView()
+            Text(text)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private func sourcePicker(_ model: ImportViewModel) -> some View {
@@ -67,7 +89,7 @@ struct ImportView: View {
                 Text("Several photos of one program are read together. Everything stays on your iPhone.")
             }
             Section {
-                Button { model.useSample() } label: {
+                Button { Task { await model.useSample() } } label: {
                     Label("Try the Sample Program", systemImage: "sparkles.rectangle.stack")
                 }
                 .accessibilityIdentifier("import.sample")

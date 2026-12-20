@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwiftData
 import UniformTypeIdentifiers
 
 /// All services, created once and shared through the SwiftUI environment.
@@ -14,6 +15,17 @@ final class AppServices {
         self.availability = availability
         self.importer = importer
         self.extraction = ExtractionPipeline(extractor: extractor, availability: availability)
+    }
+
+    /// Called after any change to stored schedules. Milestone 6 adds the widget, notifications and Live Activity.
+    func scheduleChanged(_ context: ModelContext) {}
+
+    func toggleStar(_ session: Session, context: ModelContext) {
+        scheduleService(context).toggleStar(session)
+    }
+
+    func scheduleService(_ context: ModelContext) -> ScheduleService {
+        ScheduleService(context: context, onChange: { [weak self] in self?.scheduleChanged($0) })
     }
 
     /// True when launched by UI tests (`-uiTesting`).
