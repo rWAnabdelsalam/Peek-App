@@ -9,6 +9,7 @@ struct SettingsView: View {
     @AppStorage(NotificationService.leadTimeKey) private var leadMinutes = NotificationService.defaultLeadMinutes
     @State private var eventToDelete: Event?
     @State private var confirmingDeleteAll = false
+    @State private var testReminderMessage: String?
 
     var body: some View {
         NavigationStack {
@@ -61,6 +62,11 @@ struct SettingsView: View {
 
                 #if DEBUG
                 Section("Developer") {
+                    Button("Send a Test Reminder") { Task { await sendTestReminder() } }
+                        .accessibilityIdentifier("settings.testReminder")
+                    if let testReminderMessage {
+                        Text(testReminderMessage).font(.footnote).foregroundStyle(.secondary)
+                    }
                     NavigationLink("Ask Peek Tool Calls") { ToolCallLogView() }
                     NavigationLink("Evaluation") { EvaluationView() }
                     NavigationLink("User Test Timer") { UserTestTimerView() }
@@ -83,6 +89,21 @@ struct SettingsView: View {
             }
         }
     }
+
+    #if DEBUG
+    /// Sends the real reminder for your next starred session (or a stand-in) in 5 seconds. Lock the phone to see it.
+    private func sendTestReminder() async {
+        let snapshot = SnapshotBuilder.make(from: modelContext)
+        let session = snapshot.current(at: .now) ?? snapshot.next(after: .now)
+            ?? UpcomingSession(id: UUID(), title: String(localized: "Test session"), room: "Hall B",
+                               start: .now.addingTimeInterval(TimeInterval(NotificationService.leadMinutes * 60)), end: nil,
+                               eventName: "Peek", timeZoneID: TimeZone.current.identifier)
+        let sent = await services.notifications.sendTestReminder(for: session)
+        testReminderMessage = sent
+            ? String(localized: "A reminder for \(session.title) arrives in 5 seconds.")
+            : String(localized: "Notifications are off for Peek. Turn them on in the Settings app.")
+    }
+    #endif
 
     private func deleteAll() {
         try? services.scheduleService(modelContext).deleteAll()

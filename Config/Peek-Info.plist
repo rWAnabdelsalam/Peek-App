@@ -13,7 +13,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>$(PEEK_BUNDLE_PREFIX).peek.program</string>
+				<string>$(PEEK_BUNDLE_PREFIX).ios.program</string>
 			</array>
 		</dict>
 		<dict>
@@ -46,7 +46,7 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
 	<key>PeekAppGroupID</key>
-	<string>group.$(PEEK_BUNDLE_PREFIX).peek</string>
+	<string>group.$(PEEK_BUNDLE_PREFIX).ios</string>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>
@@ -58,7 +58,7 @@
 			<key>UTTypeDescription</key>
 			<string>Peek Program</string>
 			<key>UTTypeIdentifier</key>
-			<string>$(PEEK_BUNDLE_PREFIX).peek.program</string>
+			<string>$(PEEK_BUNDLE_PREFIX).ios.program</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

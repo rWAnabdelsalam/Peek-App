@@ -8,6 +8,6 @@
 		<string>com.apple.widgetkit-extension</string>
 	</dict>
 	<key>PeekAppGroupID</key>
-	<string>group.$(PEEK_BUNDLE_PREFIX).peek</string>
+	<string>group.$(PEEK_BUNDLE_PREFIX).ios</string>
 </dict>
 </plist>

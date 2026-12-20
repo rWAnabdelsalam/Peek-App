@@ -1,55 +1,68 @@
 import SwiftUI
 
-/// A session in a list: big time and room, readable while walking. Status always has an icon and a label.
+/// A session in a list: a time column on the leading side, then title and room. Readable while walking.
+/// Status always has an icon and a label.
 struct SessionCard: View {
     let session: Session
     let timeZone: TimeZone
     let now: Date
     var overlaps: [String] = []
-    var prominent = false
+    /// One width for every time column, so the bars line up down the list.
+    @ScaledMetric(relativeTo: .headline) private var timeWidth: CGFloat = 84
 
     private var phase: ScheduleLogic.Phase { ScheduleLogic.phase(of: session.scheduleItem, at: now) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(PeekFormat.time(session.start, in: timeZone))
-                    .font(prominent ? PeekFont.bigTime : PeekFont.time)
-                Spacer()
-                // Room for the star button, which sits on top of the card so it isn't part of the link.
-                Color.clear.frame(width: 44, height: 44)
+        HStack(alignment: .top, spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: PeekFormat.time(session.start, in: timeZone))
+                    .font(PeekFont.time)
+                if let end = session.end {
+                    Text(verbatim: PeekFormat.time(end, in: timeZone))
+                        .font(.footnote.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
             }
-            Text(session.title)
-                .font(prominent ? PeekFont.cardTitle : .headline)
-                .fixedSize(horizontal: false, vertical: true)
-            if !session.room.isEmpty {
-                Label(session.room, systemImage: "mappin.and.ellipse")
-                    .font(PeekFont.room)
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
+            .frame(width: timeWidth, alignment: .leading)
+
+            RoundedRectangle(cornerRadius: 2)
+                .fill(phase == .ongoing ? Color.brandYellow : Color.hairline)
+                .frame(width: 3)
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text(session.title)
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !session.room.isEmpty {
+                    Label(session.room, systemImage: "mappin")
+                        .labelStyle(TightLabelStyle())
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                if phase == .ongoing || !overlaps.isEmpty {
+                    HStack(spacing: 6) {
+                        if phase == .ongoing {
+                            StatusLabel(title: "Now", systemImage: "dot.radiowaves.left.and.right", tint: .brandYellow, filled: true)
+                        }
+                        if !overlaps.isEmpty {
+                            StatusLabel(title: "Overlaps", systemImage: "exclamationmark.2", tint: .red)
+                        }
+                    }
+                }
             }
-            ViewThatFits(in: .horizontal) {
-                HStack { badges }
-                VStack(alignment: .leading) { badges }
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            // Room for the star button, which sits on top of the card so it isn't part of the link.
+            Color.clear.frame(width: 36, height: 36)
         }
-        .foregroundStyle(prominent && phase == .ongoing ? Color.black : Color.primary)
-        .peekCard(tint: prominent ? (phase == .ongoing ? .brandYellow : Color(.secondarySystemGroupedBackground)) : nil)
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.surface, in: RoundedRectangle(cornerRadius: PeekMetrics.cardRadius - 4, style: .continuous))
+        .opacity(phase == .past ? 0.55 : 1)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilityText)
-    }
-
-    @ViewBuilder private var badges: some View {
-        switch phase {
-        case .ongoing:
-            StatusLabel(title: "Now", systemImage: "dot.radiowaves.left.and.right", tint: prominent ? .black : .orange)
-        case .upcoming:
-            StatusLabel(title: LocalizedStringKey(PeekFormat.countdown(to: session.start, end: session.end, now: now)),
-                        systemImage: "clock", tint: prominent ? .brandBlue : .secondary)
-        case .past:
-            StatusLabel(title: "Ended", systemImage: "checkmark.circle", tint: .secondary)
-        }
-        if !overlaps.isEmpty {
-            StatusLabel(title: "Overlaps", systemImage: "exclamationmark.2", tint: .red)
-        }
     }
 
     private var accessibilityText: String {
@@ -77,23 +90,27 @@ struct SessionLinkCard<Link: View>: View {
         ZStack(alignment: .topTrailing) {
             link
             StarButton(isStarred: session.isStarred, title: session.title, action: onStar)
-                .padding(.top, PeekMetrics.padding - 6)
-                .padding(.trailing, PeekMetrics.padding - 8)
+                .padding(.top, 6)
+                .padding(.trailing, 6)
         }
     }
 }
 
-/// One tap to star, with a light haptic.
+/// One tap to star, with a bounce and a light haptic.
 struct StarButton: View {
     let isStarred: Bool
     let title: String
+    var tint: Color = .brandYellow
     let action: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Button(action: action) {
             Image(systemName: isStarred ? "star.fill" : "star")
-                .font(.title2)
-                .foregroundStyle(isStarred ? Color.brandYellow : Color.secondary)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(isStarred ? tint : Color.secondary)
+                .contentTransition(.symbolEffect(.replace))
+                .symbolEffect(.bounce, options: reduceMotion ? .nonRepeating.speed(100) : .nonRepeating, value: isStarred)
                 .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
         }

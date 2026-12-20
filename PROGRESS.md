@@ -27,7 +27,7 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 
 ## Decisions
 
-- **Bundle IDs:** one build setting, `PEEK_BUNDLE_PREFIX` (placeholder `com.gy84h977wk`, waiting for the user's prefix). App `$(PEEK_BUNDLE_PREFIX).peek`, widget `.peek.widget`, App Group `group.$(PEEK_BUNDLE_PREFIX).peek`. Change it in `scripts/gen_pbxproj.py` and re-run. Free teams can register only about 10 new App IDs per 7 days, so change it rarely.
+- **Bundle IDs:** one build setting, `PEEK_BUNDLE_PREFIX` (`com.peekapp`). App `$(PEEK_BUNDLE_PREFIX).peek`, widget `.peek.widget`, App Group `group.$(PEEK_BUNDLE_PREFIX).peek`. Change it in `scripts/gen_pbxproj.py` and re-run. Free teams can register only about 10 new App IDs per 7 days, so change it rarely.
 - **App Group works on the free personal team** (checked in milestone 1 by signing for the iPhone).
 - **Targets:** `Peek` (app), `PeekWidgetExtension` (widget + Live Activity), `PeekTests` (Swift Testing), `PeekUITests`. `Shared/` is compiled into both the app and the widget.
 - **Concurrency:** Swift 6, `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`. Pure logic types are marked `nonisolated`.
@@ -69,10 +69,13 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 
 - **Docs (M11):** `README.md` (10 sections, Mermaid diagram, blank results tables), `APP_STORE.md` (enrollment, App Store Connect, privacy label, screenshots, draft listing, TestFlight, checklist, icon variants via Icon Composer). `ITSAppUsesNonExemptEncryption = NO` set.
 
+- **Redesign (after M11, from the user's feedback and references):** your logo (`Peek-Original-Stack.svg`) is the app icon and the in-app wordmark (`PeekMark`, vector, never mirrored); brand colors match it (#0028EE, #FFE827). Blue zones use a mesh gradient (`PeekBackdrop`) with Liquid Glass pills, chips and the Ask field. Home: greeting, next session as a ticket (notches, tear line, Time/Room/Day), Lock Screen pill, count tiles, day-grouped list. Review is one step: event details fold into the header, rooms and times are picked right on the card, ready sessions fold away. Session detail is a ticket with the program's own line at the bottom. Arabic: Western digits everywhere (they match the printed times), no "·" separators (it looked like Arabic zero), natural copy ("خطتي" instead of "مميّزة بنجمة"). Motion: one spring, numeric countdowns, star bounce, ticket swap, chip highlight; all off with Reduce Motion.
+- **Notifications:** `NotificationPresenter` shows reminders as banners while Peek is open (before, they were silent in the foreground). Debug: Settings > Developer > Send a Test Reminder delivers the real reminder in 5 s.
+- **Bundle IDs:** `com.peekapp.ios`, widget `com.peekapp.ios.widget`, App Group `group.com.peekapp.ios`.
+
 ## Needs the user
 
-- Preferred reverse-domain bundle ID prefix.
-- Confirm the attached image is the final icon.
+- Icon variants (dark, tinted) for the new logo, if wanted. See APP_STORE.md > Icon.
 
 ## Known limits (honest)
 

@@ -12,7 +12,13 @@ struct AskPeekBar: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Image(systemName: "sparkle.magnifyingglass").foregroundStyle(.brandBlue).accessibilityHidden(true)
+                Image(systemName: "sparkle")
+                    .font(.body.weight(.bold))
+                    .foregroundStyle(Color.ink)
+                    .frame(width: 32, height: 32)
+                    .background(Color.brandYellow, in: Circle())
+                    .symbolEffect(.pulse, isActive: model.state == .thinking)
+                    .accessibilityHidden(true)
                 TextField("Ask Peek: what's on after lunch?", text: $model.question)
                     .focused($focused)
                     .submitLabel(.search)
@@ -24,8 +30,8 @@ struct AskPeekBar: View {
                         .accessibilityLabel("Clear question")
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 18)
+            .frame(minHeight: 56)
             .glassEffect(.regular.interactive(), in: .capsule)
 
             switch model.state {

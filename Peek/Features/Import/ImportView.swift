@@ -78,37 +78,70 @@ struct ImportView: View {
     }
 
     private func progress(_ text: LocalizedStringKey) -> some View {
-        VStack(spacing: 16) {
-            ProgressView()
+        VStack(spacing: 20) {
+            Image(systemName: "doc.text.magnifyingglass")
+                .font(.system(size: 44, weight: .semibold))
+                .foregroundStyle(Color.brandBlue)
+                .symbolEffect(.variableColor.iterative, options: .repeating)
+                .accessibilityHidden(true)
             Text(text)
+                .font(.headline)
+                .multilineTextAlignment(.center)
+            ProgressView()
         }
+        .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.paper)
     }
 
     private func sourcePicker(_ model: ImportViewModel) -> some View {
-        List {
-            Section {
-                PhotosPicker(selection: $photoItems, maxSelectionCount: ImportLimits.maxImages, matching: .images) {
-                    Label("Choose Photos or Screenshots", systemImage: "photo.on.rectangle")
-                }
-                if DocumentScanner.isSupported {
-                    Button { showingScanner = true } label: {
-                        Label("Scan with Camera", systemImage: "doc.viewfinder")
+        ScrollView {
+            VStack(alignment: .leading, spacing: PeekMetrics.gap) {
+                Text("Where's the program?")
+                    .font(PeekFont.display)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, 8)
+                Grid(horizontalSpacing: PeekMetrics.gap, verticalSpacing: PeekMetrics.gap) {
+                    GridRow {
+                        PhotosPicker(selection: $photoItems, maxSelectionCount: ImportLimits.maxImages, matching: .images) {
+                            SourceTile(title: "Photos or screenshots", systemImage: "photo.on.rectangle", style: .blue)
+                        }
+                        .buttonStyle(.plain)
+                        if DocumentScanner.isSupported {
+                            Button { showingScanner = true } label: {
+                                SourceTile(title: "Scan with camera", systemImage: "doc.viewfinder", style: .ink)
+                            }
+                            .buttonStyle(.plain)
+                        } else {
+                            Button { showingFiles = true } label: {
+                                SourceTile(title: "PDF or file", systemImage: "folder", style: .ink)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    GridRow {
+                        if DocumentScanner.isSupported {
+                            Button { showingFiles = true } label: {
+                                SourceTile(title: "PDF or file", systemImage: "folder", style: .surface)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        Button { Task { await model.useSample() } } label: {
+                            SourceTile(title: "Try the sample", systemImage: "sparkles", style: .yellow)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text("Try the Sample Program"))
+                        .accessibilityIdentifier("import.sample")
                     }
                 }
-                Button { showingFiles = true } label: {
-                    Label("Choose a PDF or File", systemImage: "folder")
-                }
-            } footer: {
-                Text("Several photos of one program are read together. Everything stays on your iPhone.")
+                Label("Several photos of one program are read together. Everything stays on your iPhone.", systemImage: "lock.fill")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 8)
             }
-            Section {
-                Button { Task { await model.useSample() } } label: {
-                    Label("Try the Sample Program", systemImage: "sparkles.rectangle.stack")
-                }
-                .accessibilityIdentifier("import.sample")
-            }
+            .padding(PeekMetrics.padding)
         }
+        .background(Color.paper)
         .onChange(of: photoItems) { _, items in
             guard !items.isEmpty else { return }
             Task {
@@ -132,6 +165,30 @@ struct ImportView: View {
             }, onCancel: { showingScanner = false })
             .ignoresSafeArea()
         }
+    }
+}
+
+/// One way to bring in a program, as a big tile.
+private struct SourceTile: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+    let style: TileStyle
+
+    var body: some View {
+        Tile(style: style) {
+            VStack(alignment: .leading, spacing: 0) {
+                Image(systemName: systemImage)
+                    .font(.title2.weight(.semibold))
+                    .accessibilityHidden(true)
+                Spacer(minLength: 28)
+                Text(title)
+                    .font(.headline)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .frame(minHeight: 150)
+        .contentShape(RoundedRectangle(cornerRadius: PeekMetrics.cardRadius))
     }
 }
 

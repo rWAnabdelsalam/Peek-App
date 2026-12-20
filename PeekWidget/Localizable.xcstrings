@@ -24,7 +24,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "التالي"
+            "value": "التالية"
           }
         },
         "en": {
@@ -75,7 +75,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "جارية الآن"
+            "value": "تجري الآن"
           }
         },
         "en": {
@@ -109,7 +109,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ميّز الجلسات بنجمة في Peek لترى التالي."
+            "value": "أضِف جلسات إلى خطتك في Peek لترى التالي."
           }
         },
         "en": {
@@ -143,7 +143,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "جلستك المميّزة التالية وقاعتها والعدّ التنازلي."
+            "value": "جلستك التالية من خطتك وقاعتها والعدّ التنازلي."
           }
         },
         "en": {

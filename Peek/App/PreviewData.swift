@@ -38,7 +38,6 @@ enum PreviewData {
             RawSession(title: "Opening keynote: Designing for glanceability", day: nil, startTime: "09:30", endTime: nil,
                        rooms: ["Main Hall"], speakers: [], track: nil, sourceLineIndices: [3]),
         ].compactMap { try? validator.validate($0).get() }
-        model.step = .sessions
         return model
     }
 }

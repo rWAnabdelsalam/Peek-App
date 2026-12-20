@@ -1,19 +1,33 @@
 import SwiftUI
 
-// Brand colors (`.brandBlue`, `.brandYellow`, `.brandDeep`) come from the asset catalog as generated symbols.
-// Each has light, dark and high-contrast variants, sampled from the app icon.
+// Colors come from the asset catalog as generated symbols, each with a dark variant:
+// `.brandBlue` (hero zones), `.brandYellow` (the one accent, like the light under the door),
+// `.ink` (dark tiles), `.paper` (screen background), `.surface` (cards), `.hairline` (dividers).
 
-/// Typography used across Peek. Times use rounded, monospaced digits so countdowns don't jitter.
+/// Typography. Peek uses SF in every language (SF Arabic for Arabic) so both scripts share one voice.
+/// Big type comes from text styles so Dynamic Type still scales it.
 enum PeekFont {
-    static let bigTime = Font.system(.largeTitle, design: .rounded).weight(.bold).monospacedDigit()
-    static let time = Font.system(.title3, design: .rounded).weight(.semibold).monospacedDigit()
-    static let room = Font.system(.headline, design: .rounded)
-    static let cardTitle = Font.title2.weight(.bold)
+    static let display = Font.system(.largeTitle, weight: .heavy)
+    static let heroTitle = Font.system(.title, weight: .bold)
+    static let bigTime = Font.system(.largeTitle, weight: .bold).monospacedDigit()
+    static let time = Font.system(.headline, weight: .bold).monospacedDigit()
+    static let label = Font.system(.caption, weight: .medium)
+    static let value = Font.system(.body, weight: .semibold)
+    static let sectionTitle = Font.system(.title3, weight: .bold)
 }
 
 /// Spacing and corner radii. The large radius echoes the rounded door frame in the icon.
-enum PeekMetrics {
-    static let cardRadius: CGFloat = 28
+nonisolated enum PeekMetrics {
+    static let heroRadius: CGFloat = 36
+    static let cardRadius: CGFloat = 26
     static let smallRadius: CGFloat = 16
     static let padding: CGFloat = 20
+    static let gap: CGFloat = 12
+}
+
+/// Motion. One spring for everything, so the app moves with one rhythm. Reduce Motion turns it off.
+enum PeekMotion {
+    static let spring = Animation.snappy(duration: 0.35)
+
+    static func animation(_ reduceMotion: Bool) -> Animation? { reduceMotion ? nil : spring }
 }

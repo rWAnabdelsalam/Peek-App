@@ -1,12 +1,13 @@
 import SwiftData
 import SwiftUI
 
-/// Offers the Live Activity when there's a starred session coming up today. It never starts by itself:
+/// Offers the Live Activity for your next starred session. It never starts by itself:
 /// iOS only lets Peek start it while open, from a Shortcut, or at a time the user schedules.
 struct LiveActivityBanner: View {
     let now: Date
     @Environment(AppServices.self) private var services
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var running = false
     @State private var message: String?
 
@@ -17,56 +18,58 @@ struct LiveActivityBanner: View {
         let next = snapshot.current(at: now) ?? snapshot.next(after: now)
         if services.liveActivity.isEnabled, let next, next.start.timeIntervalSince(now) < 12 * 3600 {
             VStack(alignment: .leading, spacing: 10) {
-                Label(running ? "Your next session is on the Lock Screen" : "Keep your next session on the Lock Screen",
-                      systemImage: "lock.rectangle.on.rectangle")
-                    .font(.headline)
-                if !running {
-                    Text("Peek updates it whenever you open the app.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                if running {
+                    Button {
+                        Task {
+                            await services.liveActivity.endAll()
+                            withAnimation(PeekMotion.animation(reduceMotion)) { running = false }
+                        }
+                    } label: {
+                        pillText("On your Lock Screen", detail: Text("Tap to remove"))
+                    }
+                    .buttonStyle(PillButtonStyle(systemImage: "checkmark", tint: .white))
+                } else {
+                    Button {
+                        Task {
+                            do {
+                                try await services.liveActivity.start(snapshot: snapshot, now: now)
+                                withAnimation(PeekMotion.animation(reduceMotion)) { running = true }
+                            } catch {
+                                message = error.localizedDescription
+                            }
+                        }
+                    } label: {
+                        pillText("Show on Lock Screen", detail: Text(verbatim: next.title))
+                    }
+                    .buttonStyle(PillButtonStyle(systemImage: "lock.fill"))
+                    let scheduled = next.start.addingTimeInterval(-30 * 60)
+                    if scheduled > now.addingTimeInterval(60) {
+                        Button("Or start it 30 min before") {
+                            do {
+                                try services.liveActivity.schedule(snapshot: snapshot, at: scheduled)
+                                message = String(localized: "It will appear at \(PeekFormat.time(scheduled, in: next.timeZone)).")
+                            } catch {
+                                message = error.localizedDescription
+                            }
+                        }
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.white.opacity(0.9))
+                        .padding(.horizontal, 8)
+                        .frame(minHeight: 44)
+                    }
                 }
-                ViewThatFits(in: .horizontal) {
-                    HStack { buttons(snapshot: snapshot, next: next) }
-                    VStack(alignment: .leading) { buttons(snapshot: snapshot, next: next) }
+                if let message {
+                    Text(message).font(.footnote).foregroundStyle(.white.opacity(0.85)).padding(.horizontal, 8)
                 }
-                if let message { Text(message).font(.footnote).foregroundStyle(.secondary) }
             }
-            .peekCard()
             .onAppear { running = services.liveActivity.isRunning }
         }
     }
 
-    @ViewBuilder
-    private func buttons(snapshot: UpcomingSnapshot, next: UpcomingSession) -> some View {
-        if running {
-            Button("Stop") {
-                Task { await services.liveActivity.endAll(); running = false }
-            }
-            .buttonStyle(.glass)
-        } else {
-            Button("Show Now") {
-                Task {
-                    do {
-                        try await services.liveActivity.start(snapshot: snapshot, now: now)
-                        running = true
-                    } catch {
-                        message = error.localizedDescription
-                    }
-                }
-            }
-            .buttonStyle(.glassProminent)
-            let scheduled = next.start.addingTimeInterval(-30 * 60)
-            if scheduled > now.addingTimeInterval(60) {
-                Button("Start 30 min Before") {
-                    do {
-                        try services.liveActivity.schedule(snapshot: snapshot, at: scheduled)
-                        message = String(localized: "It will appear at \(PeekFormat.time(scheduled, in: next.timeZone)).")
-                    } catch {
-                        message = error.localizedDescription
-                    }
-                }
-                .buttonStyle(.glass)
-            }
+    private func pillText(_ title: LocalizedStringKey, detail: Text) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(title)
+            detail.font(.caption).opacity(0.65).lineLimit(1)
         }
     }
 }

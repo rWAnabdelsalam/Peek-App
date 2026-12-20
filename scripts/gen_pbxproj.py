@@ -28,7 +28,7 @@ common_base = {
     "IPHONEOS_DEPLOYMENT_TARGET": "26.0",
     "LOCALIZATION_PREFERS_STRING_CATALOGS": "YES",
     # Placeholder reverse-domain prefix. Change this one line to rename every bundle ID and the App Group.
-    "PEEK_BUNDLE_PREFIX": "com.gy84h977wk",
+    "PEEK_BUNDLE_PREFIX": "com.peekapp",
     "SDKROOT": "iphoneos",
     "STRING_CATALOG_GENERATE_SYMBOLS": "NO",
     "SWIFT_VERSION": "6.0",
@@ -65,7 +65,7 @@ app = {
     "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
     "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/Frameworks"],
     "MARKETING_VERSION": "1.0",
-    "PRODUCT_BUNDLE_IDENTIFIER": "$(PEEK_BUNDLE_PREFIX).peek",
+    "PRODUCT_BUNDLE_IDENTIFIER": "$(PEEK_BUNDLE_PREFIX).ios",
     "PRODUCT_NAME": "$(TARGET_NAME)",
     "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
     "SWIFT_EMIT_LOC_STRINGS": "YES",
@@ -81,7 +81,7 @@ widget = {
     "INFOPLIST_KEY_CFBundleDisplayName": "Peek",
     "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks"],
     "MARKETING_VERSION": "1.0",
-    "PRODUCT_BUNDLE_IDENTIFIER": "$(PEEK_BUNDLE_PREFIX).peek.widget",
+    "PRODUCT_BUNDLE_IDENTIFIER": "$(PEEK_BUNDLE_PREFIX).ios.widget",
     "PRODUCT_NAME": "$(TARGET_NAME)",
     "SKIP_INSTALL": "YES",
     "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
@@ -90,13 +90,13 @@ widget = {
 tests = {
     "BUNDLE_LOADER": "$(TEST_HOST)", "CODE_SIGN_STYLE": "Automatic", "CURRENT_PROJECT_VERSION": "1",
     "GENERATE_INFOPLIST_FILE": "YES", "MARKETING_VERSION": "1.0",
-    "PRODUCT_BUNDLE_IDENTIFIER": "$(PEEK_BUNDLE_PREFIX).peek.tests", "PRODUCT_NAME": "$(TARGET_NAME)",
+    "PRODUCT_BUNDLE_IDENTIFIER": "$(PEEK_BUNDLE_PREFIX).ios.tests", "PRODUCT_NAME": "$(TARGET_NAME)",
     "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
     "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/Peek.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Peek",
 }
 uitests = {
     "CODE_SIGN_STYLE": "Automatic", "CURRENT_PROJECT_VERSION": "1", "GENERATE_INFOPLIST_FILE": "YES",
-    "MARKETING_VERSION": "1.0", "PRODUCT_BUNDLE_IDENTIFIER": "$(PEEK_BUNDLE_PREFIX).peek.uitests",
+    "MARKETING_VERSION": "1.0", "PRODUCT_BUNDLE_IDENTIFIER": "$(PEEK_BUNDLE_PREFIX).ios.uitests",
     "PRODUCT_NAME": "$(TARGET_NAME)", "TEST_TARGET_NAME": "Peek",
 }
 

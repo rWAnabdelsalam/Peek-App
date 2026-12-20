@@ -15,19 +15,14 @@ final class ImportReviewUITests: XCTestCase {
         XCTAssertTrue(app.buttons["import.sample"].waitForExistence(timeout: 20), app.debugDescription)
         app.buttons["import.sample"].tap()
 
-        // Event details, then the session list.
-        XCTAssertTrue(app.buttons["review.continue"].waitForExistence(timeout: 10), app.debugDescription)
-        app.buttons["review.continue"].tap()
-
-        // The sample lists two rooms for one session: saving is blocked until the user picks.
+        // One screen: the sample lists two rooms for one session, so saving is blocked until the user picks
+        // a room right on the card.
         let save = app.buttons["review.save"]
-        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertTrue(save.waitForExistence(timeout: 10), app.debugDescription)
         XCTAssertFalse(save.isEnabled)
-        app.staticTexts["Accessible color systems"].tap()
         let choice = app.buttons["Studio 1"].firstMatch
         XCTAssertTrue(choice.waitForExistence(timeout: 10))
         choice.tap()
-        app.buttons["editor.done"].tap()
         XCTAssertTrue(save.waitForExistence(timeout: 5))
         XCTAssertTrue(save.isEnabled)
         save.tap()

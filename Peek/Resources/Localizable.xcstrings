@@ -41,7 +41,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ جارية الآن في %2$@."
+            "value": "%1$@ تجري الآن في %2$@."
           }
         },
         "en": {
@@ -58,7 +58,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ جارية الآن."
+            "value": "%@ تجري الآن."
           }
         },
         "en": {
@@ -75,7 +75,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ تبدأ بعد %2$lld دقيقة"
+            "value": "تبدأ %1$@ بعد %2$lld دقيقة"
           }
         },
         "en": {
@@ -92,7 +92,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ · %2$@"
+            "value": "%1$@، %2$@"
           }
         },
         "en": {
@@ -103,13 +103,30 @@
         }
       }
     },
+    "%lld days": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأيام: %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days"
+          }
+        }
+      }
+    },
     "%lld items weren't in the program's text and were left out.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لم تُضَف %lld عناصر لأنها غير موجودة في نص البرنامج."
+            "value": "استُبعدت عناصر غير موجودة في نص البرنامج (%lld)."
           }
         },
         "en": {
@@ -154,19 +171,19 @@
         }
       }
     },
-    "%lld sessions found. Tap any session to see the original text.": {
+    "%lld sessions found. Tap a session to see the original text.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "وُجدت %lld جلسة. اضغط على أي جلسة لرؤية النص الأصلي."
+            "value": "عدد الجلسات: %lld. اضغط على أي جلسة لترى نصها الأصلي."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld sessions found. Tap any session to see the original text."
+            "value": "%lld sessions found. Tap a session to see the original text."
           }
         }
       }
@@ -177,7 +194,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld جلسة على مدى %2$lld أيام"
+            "value": "الجلسات: %1$lld، الأيام: %2$lld"
           }
         },
         "en": {
@@ -211,7 +228,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld جلسة · %2$@"
+            "value": "الجلسات: %1$lld، %2$@"
           }
         },
         "en": {
@@ -228,7 +245,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld من الجلسات المميّزة بنجمة متداخلة. اختر ما ستحضره."
+            "value": "في خطتك جلسات متداخلة (%lld). اختر ما ستحضره."
           }
         },
         "en": {
@@ -239,19 +256,19 @@
         }
       }
     },
-    "Add Session": {
+    "A reminder for %@ arrives in 5 seconds.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إضافة جلسة"
+            "value": "سيصلك تذكير لـ %@ بعد 5 ثوانٍ."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add Session"
+            "value": "A reminder for %@ arrives in 5 seconds."
           }
         }
       }
@@ -273,6 +290,23 @@
         }
       }
     },
+    "Add a Session": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة جلسة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a Session"
+          }
+        }
+      }
+    },
     "Add to Peek": {
       "extractionState": "manual",
       "localizations": {
@@ -286,6 +320,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add to Peek"
+          }
+        }
+      }
+    },
+    "Add to my plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضِف إلى خطتي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to my plan"
           }
         }
       }
@@ -354,6 +405,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allow Reminders"
+          }
+        }
+      }
+    },
+    "Also on now": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجري الآن أيضًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also on now"
           }
         }
       }
@@ -473,6 +541,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple Intelligence reads the program on your iPhone. Anything unclear is marked \"Check this\" so you decide."
+          }
+        }
+      }
+    },
+    "As printed in the program": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كما وردت في البرنامج"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As printed in the program"
           }
         }
       }
@@ -647,36 +732,36 @@
         }
       }
     },
+    "Check": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "راجِع"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check"
+          }
+        }
+      }
+    },
     "Check %lld more to save": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "راجِع %lld أخرى للحفظ"
+            "value": "راجِع المتبقي للحفظ (%lld)"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Check %lld more to save"
-          }
-        }
-      }
-    },
-    "Check This": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تحقّق من هذا"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check This"
           }
         }
       }
@@ -704,7 +789,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تحقّق من هذا"
+            "value": "راجِع هذه"
           }
         },
         "en": {
@@ -749,40 +834,6 @@
         }
       }
     },
-    "Choose Photos or Screenshots": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختيار صور أو لقطات شاشة"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose Photos or Screenshots"
-          }
-        }
-      }
-    },
-    "Choose a PDF or File": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختيار ملف PDF أو ملف آخر"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose a PDF or File"
-          }
-        }
-      }
-    },
     "Clear question": {
       "extractionState": "manual",
       "localizations": {
@@ -796,6 +847,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear question"
+          }
+        }
+      }
+    },
+    "Coming up": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قريبًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coming up"
           }
         }
       }
@@ -936,19 +1004,19 @@
         }
       }
     },
-    "Day %lld · %@": {
+    "Day %lld, %@": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اليوم %1$lld · %2$@"
+            "value": "اليوم %1$lld، %2$@"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Day %lld · %@"
+            "value": "Day %lld, %@"
           }
         }
       }
@@ -966,23 +1034,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Day unknown"
-          }
-        }
-      }
-    },
-    "Days: %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الأيام: %lld"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Days: %lld"
           }
         }
       }
@@ -1140,6 +1191,23 @@
         }
       }
     },
+    "Edit": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
     "Ended": {
       "extractionState": "manual",
       "localizations": {
@@ -1157,23 +1225,6 @@
         }
       }
     },
-    "Ended (%lld)": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "انتهت (%lld)"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ended (%lld)"
-          }
-        }
-      }
-    },
     "Ends": {
       "extractionState": "manual",
       "localizations": {
@@ -1187,6 +1238,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ends"
+          }
+        }
+      }
+    },
+    "Ends in": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنتهي بعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends in"
           }
         }
       }
@@ -1242,19 +1310,19 @@
         }
       }
     },
-    "Event Details": {
+    "Event dates and time zone": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تفاصيل الفعالية"
+            "value": "تواريخ الفعالية ومنطقتها الزمنية"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Event Details"
+            "value": "Event dates and time zone"
           }
         }
       }
@@ -1293,6 +1361,23 @@
         }
       }
     },
+    "Every program, made clear.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل برنامج، بوضوح."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every program, made clear."
+          }
+        }
+      }
+    },
     "Everything stays on this iPhone. Peek makes no network requests, has no account and no analytics.": {
       "extractionState": "manual",
       "localizations": {
@@ -1306,6 +1391,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Everything stays on this iPhone. Peek makes no network requests, has no account and no analytics."
+          }
+        }
+      }
+    },
+    "Everything stays on your iPhone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل شيء يبقى على جهازك."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything stays on your iPhone."
           }
         }
       }
@@ -1367,13 +1469,81 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تذكير لطيف قبل البدء"
+            "value": "تذكير قبل أن تبدأ"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Get a nudge before it starts"
+          }
+        }
+      }
+    },
+    "Go": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انطلق"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go"
+          }
+        }
+      }
+    },
+    "Good afternoon": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طاب يومك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good afternoon"
+          }
+        }
+      }
+    },
+    "Good evening": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مساء الخير"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good evening"
+          }
+        }
+      }
+    },
+    "Good morning": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صباح الخير"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good morning"
           }
         }
       }
@@ -1391,6 +1561,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Has an end time"
+          }
+        }
+      }
+    },
+    "Hidden": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مخفية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden"
           }
         }
       }
@@ -1446,6 +1633,23 @@
         }
       }
     },
+    "Import a PDF, poster photo or screenshot. Peek reads it on your iPhone and shows what you can still catch, when and where.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استورد ملف PDF أو صورة ملصق أو لقطة شاشة. يقرؤه Peek على جهازك ويُريك ما يمكنك اللحاق به، ومتى، وأين."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import a PDF, poster photo or screenshot. Peek reads it on your iPhone and shows what you can still catch, when and where."
+          }
+        }
+      }
+    },
     "Import a Program": {
       "extractionState": "manual",
       "localizations": {
@@ -1463,19 +1667,19 @@
         }
       }
     },
-    "Import a program to get started": {
+    "In your plan": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "استورد برنامجًا لتبدأ"
+            "value": "في خطتك"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Import a program to get started"
+            "value": "In your plan"
           }
         }
       }
@@ -1514,19 +1718,19 @@
         }
       }
     },
-    "Keep your next session on the Lock Screen": {
+    "Left today": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اعرض جلستك التالية على شاشة القفل"
+            "value": "متبقية اليوم"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep your next session on the Lock Screen"
+            "value": "Left today"
           }
         }
       }
@@ -1561,6 +1765,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Looks Right"
+          }
+        }
+      }
+    },
+    "Looks right": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صحيحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looks right"
           }
         }
       }
@@ -1616,19 +1837,19 @@
         }
       }
     },
-    "Next": {
+    "Needs you": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "التالي"
+            "value": "تحتاج إلى مراجعتك"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next"
+            "value": "Needs you"
           }
         }
       }
@@ -1684,13 +1905,30 @@
         }
       }
     },
+    "Next up": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next up"
+          }
+        }
+      }
+    },
     "No account, no sign-up, nothing leaves your iPhone. Star sessions to get reminders, a widget and a Live Activity.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا حساب ولا تسجيل، ولا شيء يغادر جهازك. ميّز الجلسات بنجمة لتحصل على تذكيرات وأداة ونشاط مباشر."
+            "value": "لا حساب ولا تسجيل، ولا شيء يغادر جهازك. أضِف الجلسات إلى خطتك لتصلك التذكيرات وتظهر في الأداة وعلى شاشة القفل."
           }
         },
         "en": {
@@ -1724,7 +1962,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا توجد جلسات مميّزة بنجمة بعد"
+            "value": "خطتك فارغة"
           }
         },
         "en": {
@@ -1786,6 +2024,23 @@
         }
       }
     },
+    "Notifications are off for Peek. Turn them on in the Settings app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإشعارات متوقفة لـ Peek. فعّلها من تطبيق الإعدادات."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off for Peek. Turn them on in the Settings app."
+          }
+        }
+      }
+    },
     "Now": {
       "extractionState": "manual",
       "localizations": {
@@ -1820,19 +2075,36 @@
         }
       }
     },
-    "On Now": {
+    "On now": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يجري الآن"
+            "value": "تجري الآن"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On Now"
+            "value": "On now"
+          }
+        }
+      }
+    },
+    "On your Lock Screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "على شاشة القفل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On your Lock Screen"
           }
         }
       }
@@ -1854,6 +2126,40 @@
         }
       }
     },
+    "Opens My Plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح خطتي"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens My Plan"
+          }
+        }
+      }
+    },
+    "Or start it 30 min before": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أو اعرضها قبل البدء بـ 30 دقيقة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Or start it 30 min before"
+          }
+        }
+      }
+    },
     "Original text": {
       "extractionState": "manual",
       "localizations": {
@@ -1867,23 +2173,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Original text"
-          }
-        }
-      }
-    },
-    "Original text from the program": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "النص الأصلي من البرنامج"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Original text from the program"
           }
         }
       }
@@ -1922,6 +2211,23 @@
         }
       }
     },
+    "PDF or file": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف PDF أو ملف آخر"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF or file"
+          }
+        }
+      }
+    },
     "Page %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -1956,30 +2262,13 @@
         }
       }
     },
-    "Peek": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Peek"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Peek"
-          }
-        }
-      }
-    },
     "Peek at what's next": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ألقِ نظرة على ما هو تالٍ"
+            "value": "ألقِ نظرة على ما يلي"
           }
         },
         "en": {
@@ -2109,19 +2398,19 @@
         }
       }
     },
-    "Peek guessed these from the program. Times are kept in the event's time zone, so they stay right when you travel.": {
+    "Peek guessed these from the program.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "استنتج Peek هذه من البرنامج. تُحفظ الأوقات بالمنطقة الزمنية للفعالية لتبقى صحيحة عند السفر."
+            "value": "استنتجها Peek من البرنامج."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peek guessed these from the program. Times are kept in the event's time zone, so they stay right when you travel."
+            "value": "Peek guessed these from the program."
           }
         }
       }
@@ -2149,47 +2438,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يذكّرك Peek قبل كل جلسة مميّزة بنجمة، مع اسم القاعة."
+            "value": "يذكّرك Peek قبل كل جلسة في خطتك، مع اسم القاعة."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Peek reminds you before each starred session, with the room."
-          }
-        }
-      }
-    },
-    "Peek turns a PDF, poster photo or screenshot into what you can still catch.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يحوّل Peek ملف PDF أو صورة ملصق أو لقطة شاشة إلى ما يمكنك اللحاق به."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Peek turns a PDF, poster photo or screenshot into what you can still catch."
-          }
-        }
-      }
-    },
-    "Peek updates it whenever you open the app.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يحدّثه Peek كلما فتحت التطبيق."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Peek updates it whenever you open the app."
           }
         }
       }
@@ -2211,19 +2466,19 @@
         }
       }
     },
-    "Pick One": {
+    "Photos or screenshots": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اختر واحدًا"
+            "value": "صور أو لقطات شاشة"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick One"
+            "value": "Photos or screenshots"
           }
         }
       }
@@ -2404,7 +2659,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مرفوض من Swift"
+            "value": "استبعدها Swift"
           }
         },
         "en": {
@@ -2455,7 +2710,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إزالة النجمة من %@"
+            "value": "أزِل %@ من خطتي"
           }
         },
         "en": {
@@ -2479,23 +2734,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Room"
-          }
-        }
-      }
-    },
-    "Rooms: %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "القاعات: %@"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rooms: %@"
           }
         }
       }
@@ -2534,36 +2772,36 @@
         }
       }
     },
-    "Save Schedule": {
+    "Save %lld sessions": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حفظ الجدول"
+            "value": "احفظ الجلسات (%lld)"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save Schedule"
+            "value": "Save %lld sessions"
           }
         }
       }
     },
-    "Scan with Camera": {
+    "Scan with camera": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "المسح بالكاميرا"
+            "value": "امسح بالكاميرا"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scan with Camera"
+            "value": "Scan with camera"
           }
         }
       }
@@ -2581,6 +2819,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seconds"
+          }
+        }
+      }
+    },
+    "Send a Test Reminder": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسل تذكيرًا تجريبيًا"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send a Test Reminder"
           }
         }
       }
@@ -2704,19 +2959,36 @@
         }
       }
     },
-    "Show Now": {
+    "Show on Lock Screen": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اعرضها الآن"
+            "value": "اعرضها على شاشة القفل"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Now"
+            "value": "Show on Lock Screen"
+          }
+        }
+      }
+    },
+    "Shown": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ظاهرة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shown"
           }
         }
       }
@@ -2727,7 +2999,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يعرض جلستك المميّزة التالية كنشاط مباشر."
+            "value": "يعرض جلستك التالية من خطتك كنشاط مباشر."
           }
         },
         "en": {
@@ -2755,19 +3027,19 @@
         }
       }
     },
-    "Star": {
+    "Speakers": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تمييز بنجمة"
+            "value": "المتحدثون"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Star"
+            "value": "Speakers"
           }
         }
       }
@@ -2778,7 +3050,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تمييز %@ بنجمة"
+            "value": "أضِف %@ إلى خطتي"
           }
         },
         "en": {
@@ -2795,7 +3067,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ميّز جلسة بنجمة في Peek أولًا."
+            "value": "أضِف جلسة إلى خطتك في Peek أولًا."
           }
         },
         "en": {
@@ -2806,19 +3078,36 @@
         }
       }
     },
-    "Starred": {
+    "Starred ahead": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مميّزة بنجمة"
+            "value": "قادمة في خطتك"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starred"
+            "value": "Starred ahead"
+          }
+        }
+      }
+    },
+    "Starred, with overlaps": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في خطتك، وبعضها متداخل"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starred, with overlaps"
           }
         }
       }
@@ -2836,23 +3125,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start"
-          }
-        }
-      }
-    },
-    "Start 30 min Before": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ابدأ قبلها بـ 30 دقيقة"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start 30 min Before"
           }
         }
       }
@@ -2891,6 +3163,23 @@
         }
       }
     },
+    "Starts in": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبدأ بعد"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starts in"
+          }
+        }
+      }
+    },
     "Starts in %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2908,19 +3197,19 @@
         }
       }
     },
-    "Still to Come": {
+    "Still to come": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ما زال قادمًا"
+            "value": "القادم"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Still to Come"
+            "value": "Still to come"
           }
         }
       }
@@ -2948,13 +3237,30 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اضغط على النجمة في أي جلسة لتبني خطتك، وستصلك تذكيرات قبل كل واحدة."
+            "value": "اضغط على النجمة في أي جلسة لتضيفها إلى خطتك، وسيذكّرك Peek قبل كل واحدة."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Tap the star on any session to build your plan. You'll get a reminder before each one."
+          }
+        }
+      }
+    },
+    "Tap to remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط للإزالة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to remove"
           }
         }
       }
@@ -2982,13 +3288,30 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يخبرك بجلستك المميّزة التالية مع القاعة والوقت."
+            "value": "يخبرك بجلستك التالية من خطتك، مع القاعة والوقت."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Tells you your next starred session, with its room and time."
+          }
+        }
+      }
+    },
+    "Test session": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جلسة تجريبية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test session"
           }
         }
       }
@@ -3091,23 +3414,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "The program lists"
-          }
-        }
-      }
-    },
-    "The program lists more than one room or time. Peek keeps both and lets you choose.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يذكر البرنامج أكثر من قاعة أو وقت. يحتفظ Peek بالخيارين ويترك لك الاختيار."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The program lists more than one room or time. Peek keeps both and lets you choose."
           }
         }
       }
@@ -3367,6 +3673,23 @@
         }
       }
     },
+    "Time": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوقت"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
     "Time zone": {
       "extractionState": "manual",
       "localizations": {
@@ -3384,19 +3707,19 @@
         }
       }
     },
-    "Times: %@": {
+    "Times are kept in the event's time zone, so they stay right when you travel. Changing these reads the program again.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الأوقات: %@"
+            "value": "تُحفظ الأوقات بتوقيت الفعالية لتبقى صحيحة عند السفر. تغيير هذه الإعدادات يعيد قراءة البرنامج."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Times: %@"
+            "value": "Times are kept in the event's time zone, so they stay right when you travel. Changing these reads the program again."
           }
         }
       }
@@ -3431,6 +3754,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tool Calls"
+          }
+        }
+      }
+    },
+    "Track": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المسار"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Track"
           }
         }
       }
@@ -3482,6 +3822,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try the Sample Program"
+          }
+        }
+      }
+    },
+    "Try the sample": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جرّب المثال"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try the sample"
           }
         }
       }
@@ -3584,6 +3941,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "What's Next"
+          }
+        }
+      }
+    },
+    "Where's the program?": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أين البرنامج؟"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where's the program?"
+          }
+        }
+      }
+    },
+    "Which room?": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أي قاعة؟"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which room?"
+          }
+        }
+      }
+    },
+    "Which start time?": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أي وقت بدء؟"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which start time?"
           }
         }
       }
@@ -3696,7 +4104,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا توجد جلسات مميّزة قادمة."
+            "value": "لا جلسات قادمة في خطتك."
           }
         },
         "en": {
@@ -3713,7 +4121,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لم تميّز أي جلسة بنجمة في Peek بعد."
+            "value": "لم تُضِف أي جلسة إلى خطتك في Peek بعد."
           }
         },
         "en": {
@@ -3724,19 +4132,19 @@
         }
       }
     },
-    "Your next session is on the Lock Screen": {
+    "Your next session": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "جلستك التالية على شاشة القفل"
+            "value": "جلستك التالية"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your next session is on the Lock Screen"
+            "value": "Your next session"
           }
         }
       }
@@ -3849,7 +4257,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "جارية الآن"
+            "value": "تجري الآن"
           }
         },
         "en": {
@@ -3883,7 +4291,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مميّزة بنجمة"
+            "value": "في خطتك"
           }
         },
         "en": {

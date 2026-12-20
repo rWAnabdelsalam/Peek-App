@@ -1,12 +1,9 @@
 import Foundation
 import Observation
 
-/// Holds the program while the user checks it: event details first, then every session.
+/// Holds the program while the user checks it, on one screen: event details on top, then every session.
 @Observable
 final class ReviewViewModel {
-    enum Step { case details, sessions }
-
-    var step: Step = .details
     var eventName: String
     /// The first day as picked in the date picker (device calendar); converted to components for the event.
     var firstDay: Date
@@ -32,12 +29,23 @@ final class ReviewViewModel {
         return EventContext(timeZone: timeZone, firstDay: components, dayCount: dayCount)
     }
 
-    /// Rebuilds sessions for the confirmed dates (day names and printed dates depend on them).
-    func confirmDetails() {
+    /// Rebuilds sessions when the user changes the event's dates (day names and printed dates depend on them).
+    /// Choices made so far are rebuilt too, so the details sit at the top of the screen.
+    func redraft() {
         if let outcome {
-            drafts = outcome.redrafted(lines: lines, context: context)
+            let manual = drafts.filter { $0.sourceLineIndices.isEmpty }
+            drafts = outcome.redrafted(lines: lines, context: context) + manual
         }
-        step = .sessions
+    }
+
+    func chooseRoom(_ id: SessionDraft.ID, _ room: String) {
+        guard let index = index(of: id) else { return }
+        drafts[index].chooseRoom(room)
+    }
+
+    func chooseStart(_ id: SessionDraft.ID, _ minutes: Int) {
+        guard let index = index(of: id) else { return }
+        drafts[index].chooseStart(minutes)
     }
 
     var conflicts: [SessionDraft] { drafts.filter { $0.status == .conflict } }
@@ -71,7 +79,9 @@ final class ReviewViewModel {
 
     func dayLabel(_ index: Int?) -> String {
         guard let index else { return String(localized: "Day unknown") }
-        let date = context.startOfDay(index).map { PeekFormat.day($0, in: timeZone) } ?? ""
-        return String(localized: "Day \(index + 1)") + (date.isEmpty ? "" : " · \(date)")
+        guard let date = context.startOfDay(index).map({ PeekFormat.day($0, in: timeZone) }) else {
+            return String(localized: "Day \(index + 1)", locale: PeekFormat.locale)
+        }
+        return String(localized: "Day \(index + 1), \(date)", locale: PeekFormat.locale)
     }
 }

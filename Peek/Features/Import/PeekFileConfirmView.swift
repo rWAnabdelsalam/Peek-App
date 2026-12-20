@@ -8,7 +8,7 @@ struct PeekFileConfirmView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            DoorMark(frameColor: .brandBlue).frame(width: 72)
+            PeekMark(color: .brandBlue).frame(width: 72)
             Text(file.event.name).font(.title.bold()).multilineTextAlignment(.center)
             Text("\(file.sessions.count) sessions over \(file.event.dayCount) days")
                 .font(.headline)

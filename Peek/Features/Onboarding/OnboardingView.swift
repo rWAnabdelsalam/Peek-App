@@ -23,56 +23,75 @@ struct OnboardingView: View {
     ]
 
     var body: some View {
-        ZStack {
-            LinearGradient(colors: [.brandBlue, .brandDeep], startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
-            VStack(spacing: 24) {
-                DoorMark()
-                    .frame(width: 96)
-                    .padding(.top, 40)
-                TabView(selection: $page) {
-                    ForEach(cards) { card in
-                        VStack(spacing: 16) {
-                            Image(systemName: card.symbol)
-                                .font(.system(size: 44, weight: .semibold))
-                                .foregroundStyle(.brandYellow)
-                                .accessibilityHidden(true)
-                            Text(card.title)
-                                .font(.largeTitle.bold())
-                                .multilineTextAlignment(.center)
-                            Text(card.message)
-                                .font(.title3)
-                                .multilineTextAlignment(.center)
-                                .foregroundStyle(.white.opacity(0.9))
-                        }
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 32)
-                        .tag(card.id)
-                    }
-                }
-                .tabViewStyle(.page(indexDisplayMode: .always))
-                Button {
-                    if page < cards.count - 1 {
-                        withAnimation(reduceMotion ? nil : .default) { page += 1 }
-                    } else {
-                        onFinish()
-                    }
-                } label: {
-                    Text(page < cards.count - 1 ? "Continue" : "Import a Program")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
-                }
-                .buttonStyle(.glassProminent)
-                .tint(.brandYellow)
-                .foregroundStyle(.black)
-                .padding(.horizontal, 32)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                PeekMark()
+                    .frame(width: 56)
+                Spacer()
                 Button("Skip", action: onFinish)
-                    .foregroundStyle(.white)
-                    .padding(.bottom, 24)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.85))
+                    .frame(minWidth: 44, minHeight: 44)
                     .accessibilityIdentifier("onboarding.skip")
             }
+            .padding(.horizontal, PeekMetrics.padding)
+            .padding(.top, 12)
+
+            TabView(selection: $page) {
+                ForEach(cards) { card in
+                    VStack(alignment: .leading, spacing: 20) {
+                        Spacer(minLength: 0)
+                        Image(systemName: card.symbol)
+                            .font(.system(size: 30, weight: .semibold))
+                            .foregroundStyle(Color.ink)
+                            .frame(width: 72, height: 72)
+                            .background(Color.brandYellow, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                            .accessibilityHidden(true)
+                        Text(card.title)
+                            .font(PeekFont.display)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(card.message)
+                            .font(.title3)
+                            .foregroundStyle(.white.opacity(0.85))
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                    }
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, PeekMetrics.padding)
+                    .tag(card.id)
+                }
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+
+            HStack(spacing: 6) {
+                ForEach(cards) { card in
+                    Capsule()
+                        .fill(card.id == page ? Color.brandYellow : Color.white.opacity(0.35))
+                        .frame(width: card.id == page ? 22 : 8, height: 8)
+                }
+            }
+            .animation(PeekMotion.animation(reduceMotion), value: page)
+            .padding(.horizontal, PeekMetrics.padding)
+            .padding(.bottom, 20)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: "\(page + 1) / \(cards.count)"))
+
+            Button {
+                if page < cards.count - 1 {
+                    withAnimation(PeekMotion.animation(reduceMotion)) { page += 1 }
+                } else {
+                    onFinish()
+                }
+            } label: {
+                Text(page < cards.count - 1 ? "Continue" : "Import a Program")
+                    .contentTransition(.opacity)
+            }
+            .buttonStyle(PillButtonStyle(systemImage: page < cards.count - 1 ? "arrow.forward" : "plus"))
+            .padding(.horizontal, PeekMetrics.padding)
+            .padding(.bottom, 16)
         }
+        .background(PeekBackdrop().ignoresSafeArea())
     }
 }
 

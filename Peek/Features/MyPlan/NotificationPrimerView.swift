@@ -7,9 +7,12 @@ struct NotificationPrimerView: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Image(systemName: "bell.badge")
-                .font(.system(size: 48))
-                .foregroundStyle(.brandBlue)
+            Image(systemName: "bell.badge.fill")
+                .font(.system(size: 30, weight: .semibold))
+                .foregroundStyle(Color.ink)
+                .frame(width: 72, height: 72)
+                .background(Color.brandYellow, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .symbolEffect(.bounce, options: .nonRepeating)
                 .accessibilityHidden(true)
             Text("Get a nudge before it starts").font(.title2.bold()).multilineTextAlignment(.center)
             Text("Peek can remind you \(NotificationService.leadMinutes) minutes before each starred session, with the room. Reminders are made on your iPhone. You can change the timing in Settings.")
@@ -21,10 +24,12 @@ struct NotificationPrimerView: View {
                     dismiss()
                 }
             } label: {
-                Text("Allow Reminders").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                Text("Allow Reminders")
             }
-            .buttonStyle(.glassProminent)
+            .buttonStyle(PillButtonStyle(systemImage: "bell.fill"))
             Button("Not Now") { dismiss() }
+                .font(.body.weight(.semibold))
+                .frame(minHeight: 44)
         }
         .padding(28)
         .presentationDetents([.medium])

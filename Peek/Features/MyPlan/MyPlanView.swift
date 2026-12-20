@@ -1,11 +1,12 @@
 import SwiftData
 import SwiftUI
 
-/// Starred sessions, with overlaps flagged as soon as they happen.
+/// Starred sessions by day, with overlaps flagged as soon as they happen.
 struct MyPlanView: View {
     @Query(filter: #Predicate<Session> { $0.isStarred }, sort: \Session.start) private var starred: [Session]
     @Environment(\.modelContext) private var modelContext
     @Environment(AppServices.self) private var services
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         NavigationStack {
@@ -15,10 +16,12 @@ struct MyPlanView: View {
                                    message: "Tap the star on any session to build your plan. You'll get a reminder before each one.") {
                         EmptyView()
                     }
+                    .frame(maxHeight: .infinity)
                 } else {
                     list
                 }
             }
+            .background(Color.paper)
             .navigationTitle("My Plan")
         }
     }
@@ -27,37 +30,61 @@ struct MyPlanView: View {
         let overlaps = ScheduleLogic.overlaps(starred.map(\.scheduleItem))
         let byID = Dictionary(uniqueKeysWithValues: starred.map { ($0.id, $0) })
         return TimelineView(.periodic(from: .now, by: 30)) { timeline in
-            List {
-                if !overlaps.isEmpty {
-                    Section {
-                        Label("\(overlaps.count) starred sessions overlap. Pick which to attend.", systemImage: "exclamationmark.2")
-                            .foregroundStyle(.red)
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: PeekMetrics.gap) {
+                    if !overlaps.isEmpty {
+                        Tile(style: .yellow) {
+                            Image(systemName: "exclamationmark.2").font(.title3.weight(.bold)).accessibilityHidden(true)
+                            Text("\(overlaps.count) starred sessions overlap. Pick which to attend.")
+                                .font(.headline)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .accessibilityElement(children: .combine)
                     }
-                }
-                ForEach(starred) { session in
-                    VStack(alignment: .leading, spacing: 4) {
-                        SessionLinkCard(session: session, onStar: { services.toggleStar(session, context: modelContext) }) {
-                            NavigationLink {
-                                SessionDetailView(session: session)
-                            } label: {
-                                SessionCard(session: session, timeZone: session.event?.timeZone ?? .current, now: timeline.date,
-                                            overlaps: (overlaps[session.id] ?? []).compactMap { byID[$0]?.title })
+                    ForEach(starred) { session in
+                        dayHeader(for: session)
+                        VStack(alignment: .leading, spacing: 6) {
+                            SessionLinkCard(session: session, onStar: { services.toggleStar(session, context: modelContext) }) {
+                                NavigationLink {
+                                    SessionDetailView(session: session)
+                                } label: {
+                                    SessionCard(session: session, timeZone: session.event?.timeZone ?? .current, now: timeline.date,
+                                                overlaps: (overlaps[session.id] ?? []).compactMap { byID[$0]?.title })
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
+                            if let others = overlaps[session.id] {
+                                Label("Overlaps with \(others.compactMap { byID[$0]?.title }.joined(separator: ", "))",
+                                      systemImage: "exclamationmark.2")
+                                    .labelStyle(TightLabelStyle())
+                                    .font(.footnote.weight(.medium))
+                                    .foregroundStyle(.red)
+                                    .padding(.horizontal, 8)
+                            }
                         }
-                        if let others = overlaps[session.id] {
-                            Text("Overlaps with \(others.compactMap { byID[$0]?.title }.joined(separator: ", "))")
-                                .font(.footnote)
-                                .foregroundStyle(.red)
-                        }
+                        .transition(.opacity.combined(with: .scale(scale: 0.97)))
                     }
-                    .listRowInsets(EdgeInsets(top: 6, leading: 12, bottom: 6, trailing: 12))
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
                 }
+                .padding(PeekMetrics.padding)
+                .animation(PeekMotion.animation(reduceMotion), value: starred.map(\.id))
             }
-            .listStyle(.plain)
-            .background(Color(.systemGroupedBackground))
+        }
+    }
+
+    /// A day chip before the first starred session of each day.
+    @ViewBuilder private func dayHeader(for session: Session) -> some View {
+        let timeZone = session.event?.timeZone ?? .current
+        let calendar = EventContext.calendar(timeZone)
+        let index = starred.firstIndex { $0.id == session.id } ?? 0
+        if index == 0 || !calendar.isDate(starred[index - 1].start, inSameDayAs: session.start) {
+            Text(verbatim: PeekFormat.day(session.start, in: timeZone))
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(Color.ink)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(Color.brandYellow, in: Capsule())
+                .padding(.top, index == 0 ? 0 : 10)
+                .accessibilityAddTraits(.isHeader)
         }
     }
 }

@@ -1,4 +1,4 @@
-<p align="center"><img src="Peek_icon_1024.png" width="128" alt="Peek app icon: a white open door on blue, with yellow light on the floor"></p>
+<p align="center"><img src="Peek_icon_1024.png" width="128" alt="Peek app icon: the yellow peek wordmark on blue"></p>
 
 # Peek
 

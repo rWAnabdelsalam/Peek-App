@@ -38,16 +38,43 @@ struct NotificationService {
             .sorted { $0.1 < $1.1 }
             .prefix(Self.maxPending)
         for (session, fireDate) in upcoming {
-            let content = UNMutableNotificationContent()
-            content.title = String(localized: "\(session.title) starts in \(Self.leadMinutes) min")
-            content.body = session.room.isEmpty
-                ? String(localized: "At \(PeekFormat.time(session.start, in: session.timeZone))")
-                : String(localized: "\(session.room) · \(PeekFormat.time(session.start, in: session.timeZone))")
-            content.sound = .default
-            content.threadIdentifier = session.eventName
+            let content = Self.content(for: session)
             let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: fireDate)
             let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
             try? await center.add(UNNotificationRequest(identifier: Self.idPrefix + session.id.uuidString, content: content, trigger: trigger))
         }
+    }
+
+    /// The reminder for one session: title and lead time, then room and start time.
+    static func content(for session: UpcomingSession) -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "\(session.title) starts in \(leadMinutes) min", locale: PeekFormat.locale)
+        content.body = session.room.isEmpty
+            ? String(localized: "At \(PeekFormat.time(session.start, in: session.timeZone))")
+            : String(localized: "\(session.room) · \(PeekFormat.time(session.start, in: session.timeZone))")
+        content.sound = .default
+        content.threadIdentifier = session.eventName
+        return content
+    }
+
+    #if DEBUG
+    /// Developer check: the real reminder for `session`, delivered in a few seconds instead of before the start.
+    func sendTestReminder(for session: UpcomingSession, after seconds: TimeInterval = 5) async -> Bool {
+        if await authorizationStatus() == .notDetermined { await requestAuthorization() }
+        guard await authorizationStatus() == .authorized else { return false }
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
+        let request = UNNotificationRequest(identifier: "peek.test." + UUID().uuidString, content: Self.content(for: session), trigger: trigger)
+        return (try? await center.add(request)) != nil
+    }
+    #endif
+}
+
+/// Shows reminders as banners even while Peek is open: a schedule app is often on screen when a session is near.
+nonisolated final class NotificationPresenter: NSObject, UNUserNotificationCenterDelegate, Sendable {
+    static let shared = NotificationPresenter()
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        [.banner, .list, .sound]
     }
 }
