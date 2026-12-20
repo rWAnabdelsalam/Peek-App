@@ -8,6 +8,10 @@ nonisolated struct UpcomingSession: Codable, Hashable, Sendable, Identifiable {
     var start: Date
     var end: Date?
     var eventName: String
+    /// The event's time zone, so times show as printed in the program.
+    var timeZoneID: String
+
+    var timeZone: TimeZone { TimeZone(identifier: timeZoneID) ?? .current }
 }
 
 /// The starred sessions that are not over yet, written by the app into the App Group.

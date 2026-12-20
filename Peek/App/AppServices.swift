@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import SwiftData
+import WidgetKit
 import UniformTypeIdentifiers
 
 /// All services, created once and shared through the SwiftUI environment.
@@ -19,11 +20,33 @@ final class AppServices {
         self.extraction = ExtractionPipeline(extractor: extractor, availability: availability)
     }
 
-    /// Called after any change to stored schedules. Milestone 6 adds the widget, notifications and Live Activity.
-    func scheduleChanged(_ context: ModelContext) {}
+    let notifications = NotificationService()
+    let liveActivity = LiveActivityService()
+    /// Shown once, the first time the user stars a session, before iOS asks about notifications.
+    var showNotificationPrimer = false
+    private static let primerShownKey = "notificationPrimerShown"
+
+    /// Called after any change to stored schedules: refreshes the widget, reminders and Live Activity.
+    func scheduleChanged(_ context: ModelContext) {
+        let snapshot = SnapshotBuilder.make(from: context)
+        try? snapshot.save()
+        WidgetCenter.shared.reloadAllTimelines()
+        let notifications = notifications, liveActivity = liveActivity
+        Task {
+            await notifications.reschedule(snapshot.sessions)
+            await liveActivity.update(snapshot: snapshot)
+        }
+    }
+
+    /// Brings reminders, widget and Live Activity up to date, for example when the app comes to the front.
+    func refresh(_ context: ModelContext) { scheduleChanged(context) }
 
     func toggleStar(_ session: Session, context: ModelContext) {
         scheduleService(context).toggleStar(session)
+        if session.isStarred && !UserDefaults.standard.bool(forKey: Self.primerShownKey) && !Self.isUITesting {
+            UserDefaults.standard.set(true, forKey: Self.primerShownKey)
+            showNotificationPrimer = true
+        }
     }
 
     func scheduleService(_ context: ModelContext) -> ScheduleService {
@@ -59,5 +82,23 @@ enum SampleProgram {
         guard let url = Bundle.main.url(forResource: "SampleProgram", withExtension: "txt"),
               let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
         return TextLines.from(plainText: text)
+    }
+}
+
+/// Builds the small snapshot of starred sessions the widget, intents and Live Activity read.
+enum SnapshotBuilder {
+    static let maxSessions = 40
+
+    static func make(from context: ModelContext, now: Date = .now) -> UpcomingSnapshot {
+        let descriptor = FetchDescriptor<Session>(predicate: #Predicate { $0.isStarred }, sortBy: [SortDescriptor(\.start)])
+        let starred = (try? context.fetch(descriptor)) ?? []
+        let sessions = starred
+            .filter { ScheduleLogic.phase(of: $0.scheduleItem, at: now) != .past }
+            .prefix(maxSessions)
+            .map {
+                UpcomingSession(id: $0.id, title: $0.title, room: $0.room, start: $0.start, end: $0.end,
+                                eventName: $0.event?.name ?? "", timeZoneID: $0.event?.timeZoneID ?? TimeZone.current.identifier)
+            }
+        return UpcomingSnapshot(generatedAt: now, sessions: Array(sessions))
     }
 }

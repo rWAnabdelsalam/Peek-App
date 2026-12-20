@@ -1,9 +1,12 @@
+import SwiftData
 import SwiftUI
 
 /// Tabs: Home is always first.
 struct RootView: View {
     @State private var showingImport = false
     @Environment(AppServices.self) private var services
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView {
@@ -16,6 +19,13 @@ struct RootView: View {
         }
         .tint(.brandBlue)
         .sheet(isPresented: $showingImport) { ImportView() }
+        .sheet(isPresented: Binding(get: { services.showNotificationPrimer }, set: { services.showNotificationPrimer = $0 }),
+               onDismiss: { services.refresh(modelContext) }) {
+            NotificationPrimerView()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { services.refresh(modelContext) }
+        }
         .sheet(item: Binding(get: { services.openedURL.map(OpenedURL.init) }, set: { services.openedURL = $0?.url })) { opened in
             ImportView(openedURL: opened.url)
         }

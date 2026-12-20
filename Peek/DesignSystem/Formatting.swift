@@ -1,7 +1,7 @@
 import Foundation
 
 /// Formats times in the event's time zone, so the schedule is right wherever the user is.
-enum PeekFormat {
+nonisolated enum PeekFormat {
     static func time(_ date: Date, in timeZone: TimeZone) -> String {
         date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, timeZone: timeZone))
     }

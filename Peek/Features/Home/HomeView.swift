@@ -75,6 +75,7 @@ struct HomeView: View {
         return ScrollView {
             LazyVStack(alignment: .leading, spacing: 14) {
                 AskPeekBar(event: event)
+                LiveActivityBanner(now: now)
                 if !board.now.isEmpty {
                     sectionTitle("On Now", systemImage: "dot.radiowaves.left.and.right")
                     ForEach(board.now) { item in

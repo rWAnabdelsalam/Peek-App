@@ -11,8 +11,8 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 | 3 | @Generable extraction, Logic parsing/validation + tests, retry, chunking | Done |
 | 4 | Review, SwiftData, Home Now/Next, Session detail, My Plan | Done |
 | 5 | `.peek` export/import, schema validation, ShareLink, QR | Done |
-| 6 | Notifications, widget, Live Activity, App Intents | Next |
-| 7 | Ask Peek with tool calling + tests | |
+| 6 | Notifications, widget, Live Activity, App Intents | Done |
+| 7 | Ask Peek with tool calling + tests | Next |
 | 8 | Privacy manifest, security hardening, prompt-injection test, delete data | |
 | 9 | Design polish and accessibility | |
 | 10 | Evaluation harness, user-test timer, CSV | |
@@ -49,6 +49,12 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 
 - **`.peek` files (M5):** `Logic/PeekFile.swift`. Version 1 JSON (ISO 8601 dates, IANA time zone, `firstDay` as `YYYY-MM-DD`). Decoding is strict: 1 MB cap, version checked first, unknown keys at any level rejected, values validated (time zone, dates inside the event, end after start, ID uniqueness, text length, 500 sessions). Exported UTType `$(PEEK_BUNDLE_PREFIX).peek.program`, shared with `ShareLink` through a `Transferable` (`PeekExport`). Opening a `.peek` shows what's in it, then "Add to Peek" with no AI step.
 - **QR:** zlib-compressed JSON in a `peek://import?d=…` link (the app registers the `peek` URL scheme, so the Camera app offers to open Peek). Over 2,900 bytes, the share screen says it doesn't fit and to share the file instead. Scanning needs Peek installed; without it the Camera shows nothing useful (that's what the App Clip stretch goal would solve).
+
+- **Shared snapshot (M6):** after every change the app writes `upcoming.json` (starred sessions not yet over, with event time zone) to the App Group (`SnapshotBuilder` in `App/AppServices.swift`). The widget, App Intents and Live Activity read it, never the database.
+- **Notifications:** asked only the first time the user stars a session, after a short explanation sheet. One local reminder per upcoming starred session, `reminderLeadMinutes` before (default 5), with the room. Capped at 60 pending.
+- **Widget:** small and medium, next starred session (or the one on now) with a live relative countdown. Timeline entries at every start and end, so it moves on without the app.
+- **Live Activity (honest design, from the ActivityKit docs):** Peek never claims it starts by itself. Ways to start: "Show Now" on Home (app in foreground), "Start 30 min Before" (iOS 26 scheduled start via `Activity.request(...start:)`, with an alert), or the `StartLiveActivityIntent` from Shortcuts/automations (`LiveActivityIntent` may run in the background). The countdown ticks by itself; moving on to the next session happens when Peek is opened. A stale date at the next change shows "Open Peek to update".
+- **App Intents:** `NextSessionIntent` ("What's next in Peek?") and `StartLiveActivityIntent`, both App Shortcuts (Siri, Shortcuts, Spotlight, Action button).
 
 ## Needs the user
 
