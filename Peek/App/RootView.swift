@@ -16,6 +16,9 @@ struct RootView: View {
             Tab("My Plan", systemImage: "star") {
                 MyPlanView()
             }
+            Tab("Settings", systemImage: "gearshape") {
+                SettingsView()
+            }
         }
         .tint(.brandBlue)
         .sheet(isPresented: $showingImport) { ImportView() }

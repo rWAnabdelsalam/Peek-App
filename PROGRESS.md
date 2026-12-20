@@ -13,8 +13,8 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 | 5 | `.peek` export/import, schema validation, ShareLink, QR | Done |
 | 6 | Notifications, widget, Live Activity, App Intents | Done |
 | 7 | Ask Peek with tool calling + tests | Done |
-| 8 | Privacy manifest, security hardening, prompt-injection test, delete data | Next |
-| 9 | Design polish and accessibility | |
+| 8 | Privacy manifest, security hardening, prompt-injection test, delete data | Done |
+| 9 | Design polish and accessibility | Next |
 | 10 | Evaluation harness, user-test timer, CSV | |
 | 11 | README, APP_STORE.md, cleanup (App Clip only if approved) | |
 
@@ -57,6 +57,9 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 - **App Intents:** `NextSessionIntent` ("What's next in Peek?") and `StartLiveActivityIntent`, both App Shortcuts (Siri, Shortcuts, Spotlight, Action button).
 
 - **Ask Peek (M7):** text field on Home. `Tools/ScheduleTools.swift` has `findSessions(after:before:room:keyword:day:)`, `checkOverlap(sessionIDs:)`, `timeUntil(sessionID:)`; all time math is in `Logic/ScheduleQuery.swift` (bare hours 1–7 read as afternoon). `AskPeekService` grounds answers: the cards shown come from the tool log, never from the model's text; with no tool call, or tools returning nothing, Peek shows a fixed message instead of the model's text. Debug builds log tool calls (`ToolCallLog`, `ToolCallHistory`, `os.Logger` with private arguments).
+
+- **Privacy (M8):** `PrivacyInfo.xcprivacy` in the app (no tracking, no collected data, UserDefaults reason `CA92.1` for `@AppStorage`) and in the widget (no required-reason APIs). No networking code anywhere. Camera description in English and Arabic (`Resources/InfoPlist.xcstrings`). Settings has reminder lead time, delete one event, and "Delete All Data" (events, sessions, reminders, Live Activity, widget snapshot), each behind a confirmation.
+- **Security:** imported files size/page/photo limits; `.peek` strict schema; store with complete file protection; injection guard. `Tests/ModelInjectionTests.swift` runs the real model on a program with injected instructions and checks the result equals the clean program's. It's manual: run on the iPhone with `TEST_RUNNER_PEEK_MODEL_TESTS=1 xcodebuild test ... -only-testing:PeekTests/ModelInjectionTests`.
 
 ## Needs the user
 
