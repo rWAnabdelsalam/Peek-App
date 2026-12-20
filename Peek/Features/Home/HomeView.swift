@@ -27,10 +27,9 @@ struct HomeView: View {
                     welcome
                 }
             }
-            .background(Color.paper)
+            .background(PeekBackdrop().ignoresSafeArea())
             .toolbar { toolbar }
             .toolbarBackground(.hidden, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
             .sheet(isPresented: $sharing) {
                 if let event { ShareProgramView(event: event) }
             }
@@ -75,16 +74,16 @@ struct HomeView: View {
     private var welcome: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                PeekMark()
+                PeekMark(color: .brandBlue)
                     .frame(width: 104)
                     .padding(.top, 24)
                 Text("Every program, made clear.")
                     .font(PeekFont.display)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Import a PDF, poster photo or screenshot. Peek reads it on your iPhone and shows what you can still catch, when and where.")
                     .font(.body)
-                    .foregroundStyle(.white.opacity(0.8))
+                    .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Button("Import a Program") { showingImport = true }
                     .buttonStyle(PillButtonStyle(systemImage: "plus"))
@@ -92,7 +91,6 @@ struct HomeView: View {
             }
             .padding(PeekMetrics.padding)
             .padding(.bottom, 32)
-            .background(alignment: .top) { blueZone }
 
             VStack(alignment: .leading, spacing: PeekMetrics.gap) {
                 HStack(spacing: PeekMetrics.gap) {
@@ -111,20 +109,11 @@ struct HomeView: View {
 
     private func step(_ number: Int, _ title: LocalizedStringKey, systemImage: String) -> some View {
         Tile(style: number == 3 ? .yellow : .surface) {
-            Image(systemName: systemImage).font(.title3.weight(.semibold)).accessibilityHidden(true)
+            Image(systemName: systemImage).font(.title3.weight(.semibold)).foregroundStyle(Color.brandBlue).accessibilityHidden(true)
             Spacer(minLength: 8)
             Text(verbatim: "\(number)").font(.caption.weight(.bold)).opacity(0.5)
             Text(title).font(.headline)
         }
-    }
-
-    /// Brand blue that runs up behind the status bar, with rounded bottom corners.
-    private var blueZone: some View {
-        PeekBackdrop()
-            .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: PeekMetrics.heroRadius,
-                                              bottomTrailingRadius: PeekMetrics.heroRadius, style: .continuous))
-            .padding(.top, -1000)
-            .accessibilityHidden(true)
     }
 
     // MARK: Board
@@ -147,10 +136,10 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(greeting(now))
                         .font(PeekFont.display)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.primary)
                     Text(event.name)
                         .font(.headline)
-                        .foregroundStyle(.white.opacity(0.75))
+                        .foregroundStyle(.secondary)
                         .lineLimit(2)
                 }
                 .accessibilityElement(children: .combine)
@@ -171,20 +160,19 @@ struct HomeView: View {
             .padding(.horizontal, PeekMetrics.padding)
             .padding(.top, 4)
             .padding(.bottom, 28)
-            .background(alignment: .top) { blueZone }
 
             VStack(alignment: .leading, spacing: PeekMetrics.gap) {
                 HStack(spacing: PeekMetrics.gap) {
                     Button { tab = .plan } label: {
                         Tile(style: .ink) {
-                            Image(systemName: "star.fill").foregroundStyle(Color.brandYellow).accessibilityHidden(true)
+                            Image(systemName: "star.fill").foregroundStyle(.white).accessibilityHidden(true)
                             Spacer(minLength: 6)
                             Text(verbatim: "\(starredAhead)")
                                 .font(PeekFont.bigTime)
                                 .contentTransition(.numericText(value: Double(starredAhead)))
                             Text(overlaps.isEmpty ? "Starred ahead" : "Starred, with overlaps")
                                 .font(.subheadline.weight(.medium))
-                                .foregroundStyle(overlaps.isEmpty ? .white.opacity(0.7) : Color.brandYellow)
+                                .foregroundStyle(.white.opacity(overlaps.isEmpty ? 0.7 : 1))
                         }
                     }
                     .buttonStyle(.plain)
@@ -278,7 +266,7 @@ struct HomeView: View {
                 Ticket {
                     VStack(alignment: .leading, spacing: 12) {
                         if phase == .ongoing {
-                            StatusLabel(title: "On now", systemImage: "dot.radiowaves.left.and.right", tint: .brandYellow, filled: true)
+                            StatusLabel(title: "On now", systemImage: "dot.radiowaves.left.and.right", tint: .accentSoft, filled: true)
                         } else {
                             StatusLabel(title: session.isStarred ? "Your next session" : "Next up",
                                         systemImage: "door.left.hand.open", tint: .brandBlue)
@@ -362,7 +350,7 @@ struct HomeView: View {
                     .foregroundStyle(Color.ink)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
-                    .background(Color.brandYellow, in: Capsule())
+                    .background(Color.accentSoft, in: Capsule())
                 Text(verbatim: PeekFormat.day(session.start, in: event.timeZone))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)

@@ -27,7 +27,7 @@ struct ReviewView: View {
                             .foregroundStyle(Color.ink)
                             .padding(.horizontal, 9)
                             .padding(.vertical, 3)
-                            .background(Color.brandYellow, in: Capsule())
+                            .background(Color.accentSoft, in: Capsule())
                             .contentTransition(.numericText(value: Double(model.blockingCount)))
                     }
                     .peekSectionTitle()
@@ -52,7 +52,7 @@ struct ReviewView: View {
             .padding(.bottom, 12)
             .animation(PeekMotion.animation(reduceMotion), value: model.drafts)
         }
-        .background(Color.paper)
+        .background(PeekBackdrop().ignoresSafeArea())
         .navigationTitle("Check the Program")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) { saveBar }
@@ -88,7 +88,7 @@ struct ReviewView: View {
             TextField("Event name", text: $model.eventName, axis: .vertical)
                 .font(.title2.weight(.bold))
                 .foregroundStyle(.white)
-                .tint(Color.brandYellow)
+                .tint(.white)
             Text("\(model.drafts.count) sessions found. Tap a session to see the original text.")
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.75))
@@ -149,7 +149,7 @@ struct ReviewView: View {
         }
         .padding(PeekMetrics.padding)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background { PeekBackdrop().clipShape(RoundedRectangle(cornerRadius: PeekMetrics.cardRadius, style: .continuous)) }
+        .background { PeekBrandGradient().clipShape(RoundedRectangle(cornerRadius: PeekMetrics.cardRadius, style: .continuous)) }
     }
 
     private func detailChip(_ text: String, systemImage: String) -> some View {
@@ -324,7 +324,7 @@ struct ConflictCard: View {
                         .frame(minHeight: 44)
                         .background {
                             if selected == option.1 {
-                                Capsule().fill(Color.brandYellow).matchedGeometryEffect(id: "chosen", in: selection)
+                                Capsule().fill(Color.accentSoft).matchedGeometryEffect(id: "chosen", in: selection)
                             } else {
                                 Capsule().strokeBorder(Color.hairline, lineWidth: 1.5)
                             }
@@ -382,7 +382,7 @@ struct CheckCard: View {
                         .padding(.horizontal, 16)
                         .frame(minHeight: 44)
                         .foregroundStyle(.white)
-                        .background(Color.ink, in: Capsule())
+                        .background(Color.brandBlue, in: Capsule())
                 }
                 Button(action: onOpen) {
                     Text("Edit")

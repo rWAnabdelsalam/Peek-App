@@ -28,7 +28,7 @@ struct SessionCard: View {
             .frame(width: timeWidth, alignment: .leading)
 
             RoundedRectangle(cornerRadius: 2)
-                .fill(phase == .ongoing ? Color.brandYellow : Color.hairline)
+                .fill(phase == .ongoing ? Color.brandBlue : Color.hairline)
                 .frame(width: 3)
                 .accessibilityHidden(true)
 
@@ -45,7 +45,7 @@ struct SessionCard: View {
                 if phase == .ongoing || !overlaps.isEmpty {
                     HStack(spacing: 6) {
                         if phase == .ongoing {
-                            StatusLabel(title: "Now", systemImage: "dot.radiowaves.left.and.right", tint: .brandYellow, filled: true)
+                            StatusLabel(title: "Now", systemImage: "dot.radiowaves.left.and.right", tint: .accentSoft, filled: true)
                         }
                         if !overlaps.isEmpty {
                             StatusLabel(title: "Overlaps", systemImage: "exclamationmark.2", tint: .red)
@@ -100,7 +100,7 @@ struct SessionLinkCard<Link: View>: View {
 struct StarButton: View {
     let isStarred: Bool
     let title: String
-    var tint: Color = .brandYellow
+    var tint: Color = .accentSoft
     let action: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 

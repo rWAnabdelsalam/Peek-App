@@ -27,7 +27,7 @@ struct LiveActivityBanner: View {
                     } label: {
                         pillText("On your Lock Screen", detail: Text("Tap to remove"))
                     }
-                    .buttonStyle(PillButtonStyle(systemImage: "checkmark", tint: .white))
+                    .buttonStyle(PillButtonStyle(systemImage: "checkmark", tint: .surface))
                 } else {
                     Button {
                         Task {
@@ -53,13 +53,13 @@ struct LiveActivityBanner: View {
                             }
                         }
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.white.opacity(0.9))
+                        .foregroundStyle(Color.brandBlue)
                         .padding(.horizontal, 8)
                         .frame(minHeight: 44)
                     }
                 }
                 if let message {
-                    Text(message).font(.footnote).foregroundStyle(.white.opacity(0.85)).padding(.horizontal, 8)
+                    Text(message).font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 8)
                 }
             }
             .onAppear { running = services.liveActivity.isRunning }

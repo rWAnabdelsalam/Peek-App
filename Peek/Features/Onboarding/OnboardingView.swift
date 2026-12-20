@@ -25,12 +25,12 @@ struct OnboardingView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                PeekMark()
+                PeekMark(color: .brandBlue)
                     .frame(width: 56)
                 Spacer()
                 Button("Skip", action: onFinish)
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.secondary)
                     .frame(minWidth: 44, minHeight: 44)
                     .accessibilityIdentifier("onboarding.skip")
             }
@@ -45,18 +45,18 @@ struct OnboardingView: View {
                             .font(.system(size: 30, weight: .semibold))
                             .foregroundStyle(Color.ink)
                             .frame(width: 72, height: 72)
-                            .background(Color.brandYellow, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                            .background(Color.accentSoft, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                             .accessibilityHidden(true)
                         Text(card.title)
                             .font(PeekFont.display)
                             .fixedSize(horizontal: false, vertical: true)
                         Text(card.message)
                             .font(.title3)
-                            .foregroundStyle(.white.opacity(0.85))
+                            .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 0)
                     }
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.primary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, PeekMetrics.padding)
                     .tag(card.id)
@@ -67,7 +67,7 @@ struct OnboardingView: View {
             HStack(spacing: 6) {
                 ForEach(cards) { card in
                     Capsule()
-                        .fill(card.id == page ? Color.brandYellow : Color.white.opacity(0.35))
+                        .fill(card.id == page ? Color.brandBlue : Color.primary.opacity(0.18))
                         .frame(width: card.id == page ? 22 : 8, height: 8)
                 }
             }

@@ -16,7 +16,7 @@ struct AskPeekBar: View {
                     .font(.body.weight(.bold))
                     .foregroundStyle(Color.ink)
                     .frame(width: 32, height: 32)
-                    .background(Color.brandYellow, in: Circle())
+                    .background(Color.accentSoft, in: Circle())
                     .symbolEffect(.pulse, isActive: model.state == .thinking)
                     .accessibilityHidden(true)
                 TextField("Ask Peek: what's on after lunch?", text: $model.question)

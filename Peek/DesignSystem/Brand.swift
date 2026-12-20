@@ -1,8 +1,8 @@
 import SwiftUI
 
 // Colors come from the asset catalog as generated symbols, each with a dark variant:
-// `.brandBlue` (hero zones), `.brandYellow` (the one accent, like the light under the door),
-// `.ink` (dark tiles), `.paper` (screen background), `.surface` (cards), `.hairline` (dividers).
+// `.brandBlue` (hero zones), `.accentSoft` (soft periwinkle fills for chips and highlights),
+// `.ink` (text on accentSoft), `.paper` (screen background), `.surface` (cards), `.hairline` (dividers).
 
 /// Typography. Peek uses SF in every language (SF Arabic for Arabic) so both scripts share one voice.
 /// Big type comes from text styles so Dynamic Type still scales it.

@@ -73,6 +73,8 @@ struct SettingsView: View {
                 }
                 #endif
             }
+            .scrollContentBackground(.hidden)
+            .background(PeekBackdrop().ignoresSafeArea())
             .navigationTitle("Settings")
             .confirmationDialog("Delete this event?", isPresented: Binding(get: { eventToDelete != nil }, set: { if !$0 { eventToDelete = nil } }),
                                 titleVisibility: .visible, presenting: eventToDelete) { event in

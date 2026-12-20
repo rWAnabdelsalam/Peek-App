@@ -11,7 +11,7 @@ struct NotificationPrimerView: View {
                 .font(.system(size: 30, weight: .semibold))
                 .foregroundStyle(Color.ink)
                 .frame(width: 72, height: 72)
-                .background(Color.brandYellow, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .background(Color.accentSoft, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .symbolEffect(.bounce, options: .nonRepeating)
                 .accessibilityHidden(true)
             Text("Get a nudge before it starts").font(.title2.bold()).multilineTextAlignment(.center)

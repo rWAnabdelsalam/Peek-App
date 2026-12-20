@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The Peek wordmark from the logo, as a vector. Tinted to fit its background, never mirrored.
 struct PeekMark: View {
-    var color: Color = .brandYellow
+    var color: Color = .brandBlue
 
     var body: some View {
         Image(.peekWordmark)

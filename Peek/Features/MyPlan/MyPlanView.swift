@@ -21,7 +21,7 @@ struct MyPlanView: View {
                     list
                 }
             }
-            .background(Color.paper)
+            .background(PeekBackdrop().ignoresSafeArea())
             .navigationTitle("My Plan")
         }
     }
@@ -82,7 +82,7 @@ struct MyPlanView: View {
                 .foregroundStyle(Color.ink)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
-                .background(Color.brandYellow, in: Capsule())
+                .background(Color.accentSoft, in: Capsule())
                 .padding(.top, index == 0 ? 0 : 10)
                 .accessibilityAddTraits(.isHeader)
         }

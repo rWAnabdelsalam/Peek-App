@@ -91,7 +91,7 @@ struct ImportView: View {
         }
         .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.paper)
+        .background(PeekBackdrop().ignoresSafeArea())
     }
 
     private func sourcePicker(_ model: ImportViewModel) -> some View {
@@ -141,7 +141,7 @@ struct ImportView: View {
             }
             .padding(PeekMetrics.padding)
         }
-        .background(Color.paper)
+        .background(PeekBackdrop().ignoresSafeArea())
         .onChange(of: photoItems) { _, items in
             guard !items.isEmpty else { return }
             Task {

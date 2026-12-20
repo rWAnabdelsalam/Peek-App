@@ -27,7 +27,7 @@ struct SessionDetailView: View {
                         .contentTransition(.opacity)
                 }
                 .buttonStyle(PillButtonStyle(systemImage: session.isStarred ? "star.fill" : "star",
-                                             tint: session.isStarred ? .white : .brandYellow))
+                                             tint: session.isStarred ? .surface : .brandBlue))
                 .animation(PeekMotion.animation(reduceMotion), value: session.isStarred)
                 .sensoryFeedback(.selection, trigger: session.isStarred)
                 .accessibilityLabel(session.isStarred ? Text("Remove star from \(session.title)") : Text("Star \(session.title)"))
@@ -36,7 +36,6 @@ struct SessionDetailView: View {
             .padding(.bottom, 24)
         }
         .background(PeekBackdrop().ignoresSafeArea())
-        .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbarBackground(.hidden, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -48,7 +47,7 @@ struct SessionDetailView: View {
             VStack(alignment: .leading, spacing: 12) {
                 switch phase {
                 case .ongoing:
-                    StatusLabel(title: "On now", systemImage: "dot.radiowaves.left.and.right", tint: .brandYellow, filled: true)
+                    StatusLabel(title: "On now", systemImage: "dot.radiowaves.left.and.right", tint: .accentSoft, filled: true)
                 case .upcoming:
                     StatusLabel(title: "Coming up", systemImage: "door.left.hand.open", tint: .brandBlue)
                 case .past:

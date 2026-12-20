@@ -83,7 +83,8 @@ struct CardBackground: ViewModifier {
         content
             .padding(PeekMetrics.padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(tint ?? Color.surface, in: RoundedRectangle(cornerRadius: PeekMetrics.cardRadius, style: .continuous))
+            .background(tint.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.regularMaterial),
+                        in: RoundedRectangle(cornerRadius: PeekMetrics.cardRadius, style: .continuous))
     }
 }
 
@@ -132,9 +133,10 @@ struct Tile<Content: View>: View {
 
     private var background: AnyShapeStyle {
         switch style {
-        case .surface: AnyShapeStyle(Color.surface)
-        case .ink: AnyShapeStyle(LinearGradient(colors: [Color(white: 0.2), .ink], startPoint: .topLeading, endPoint: .bottomTrailing))
-        case .yellow: AnyShapeStyle(LinearGradient(colors: [Color.brandYellow, Color(red: 1, green: 0.78, blue: 0.1)],
+        case .surface: AnyShapeStyle(.regularMaterial)
+        case .ink: AnyShapeStyle(LinearGradient(colors: [Color(red: 0.42, green: 0.36, blue: 0.98), Color(red: 0.2, green: 0.27, blue: 0.95)],
+                                                startPoint: .topLeading, endPoint: .bottomTrailing))
+        case .yellow: AnyShapeStyle(LinearGradient(colors: [Color.accentSoft, Color(red: 0.9, green: 0.85, blue: 1)],
                                                    startPoint: .topLeading, endPoint: .bottomTrailing))
         case .blue: AnyShapeStyle(LinearGradient(colors: [Color(red: 0.25, green: 0.4, blue: 1), .brandBlue],
                                                  startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -144,9 +146,28 @@ struct Tile<Content: View>: View {
 
 // MARK: Backdrop
 
-/// The brand blue as a soft mesh of blues with a light glow in one corner.
-/// Glass controls on top of it pick up the color, the way Apple's own hero screens do.
+/// The app's background: a soft wash from periwinkle to near white, with a warm glow from the logo's yellow.
+/// Frosted cards and glass controls sit on it. Deep navy in Dark Mode.
 struct PeekBackdrop: View {
+    var body: some View {
+        MeshGradient(width: 3, height: 3, points: [
+            [0, 0], [0.5, 0], [1, 0],
+            [0, 0.42], [0.55, 0.38], [1, 0.45],
+            [0, 1], [0.5, 1], [1, 1],
+        ], colors: [
+            .backdropTop, .backdropTop, .backdropMid,
+            .backdropMid, .backdropMid, .backdropTop,
+            .backdropBottom, .backdropBottom, .backdropBottom,
+        ])
+        .overlay(alignment: .topTrailing) {
+            RadialGradient(colors: [Color.backdropGlow.opacity(0.55), .clear], center: .topTrailing, startRadius: 0, endRadius: 320)
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// The brand blue as a mesh of blues, for the few places that carry the brand (the event card in Review).
+struct PeekBrandGradient: View {
     var body: some View {
         MeshGradient(width: 3, height: 3, points: [
             [0, 0], [0.5, 0], [1, 0],
@@ -169,31 +190,34 @@ struct PeekBackdrop: View {
 /// The main action on a screen: a yellow capsule with a dark round icon, like a slider you push.
 struct PillButtonStyle: ButtonStyle {
     var systemImage: String
-    var tint: Color = .brandYellow
+    /// `.brandBlue` for the main action; `.surface` for a quiet, already-done state.
+    var tint: Color = .brandBlue
     @Environment(\.isEnabled) private var isEnabled
+
+    private var quiet: Bool { tint == .surface || !isEnabled }
 
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 14) {
             Image(systemName: systemImage)
                 .font(.body.weight(.bold))
-                .foregroundStyle(tint)
+                .foregroundStyle(quiet ? Color.white : Color.brandBlue)
                 .frame(width: 44, height: 44)
-                .background(Color.ink, in: Circle())
+                .background(quiet ? Color.brandBlue : Color.white, in: Circle())
                 .accessibilityHidden(true)
             configuration.label
                 .font(.headline)
-                .foregroundStyle(Color.ink)
+                .foregroundStyle(quiet ? Color.primary : Color.white)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Image(systemName: "chevron.forward")
                 .font(.subheadline.weight(.bold))
-                .foregroundStyle(Color.ink.opacity(0.45))
+                .foregroundStyle(quiet ? Color.secondary : Color.white.opacity(0.7))
                 .padding(.trailing, 10)
                 .accessibilityHidden(true)
         }
         .padding(6)
-        // Liquid Glass tinted with the accent. Disabled, it's plain glass, which blurs what scrolls underneath.
-        .glassEffect(isEnabled ? .regular.tint(tint).interactive() : .regular, in: .capsule)
+        // Liquid Glass tinted with the brand blue. Disabled or quiet, it's plain glass.
+        .glassEffect(quiet ? .regular.interactive() : .regular.tint(tint).interactive(), in: .capsule)
         .scaleEffect(configuration.isPressed ? 0.97 : 1)
         .animation(.snappy(duration: 0.2), value: configuration.isPressed)
     }
