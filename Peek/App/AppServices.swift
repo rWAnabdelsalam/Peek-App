@@ -11,13 +11,16 @@ final class AppServices {
     let availability: any ModelAvailabilityChecking
     let importer: any ImportServicing
     let extraction: ExtractionPipeline
+    let askPeek: AskPeekService
     /// A `.peek` file, PDF, image or `peek://` link opened from another app, waiting to be imported.
     var openedURL: URL?
 
-    init(availability: any ModelAvailabilityChecking, importer: any ImportServicing, extractor: any ProgramExtracting) {
+    init(availability: any ModelAvailabilityChecking, importer: any ImportServicing, extractor: any ProgramExtracting,
+         asker: any AskPeekAnswering) {
         self.availability = availability
         self.importer = importer
         self.extraction = ExtractionPipeline(extractor: extractor, availability: availability)
+        self.askPeek = AskPeekService(answerer: asker, availability: availability)
     }
 
     let notifications = NotificationService()
@@ -62,7 +65,8 @@ final class AppServices {
             availability: isUITesting ? FakeModelAvailability() : ModelAvailabilityService(),
             importer: ImportService(ocr: ocr, pdf: PDFTextService(ocr: ocr)),
             // UI tests never call the real model: the fake reads the bundled sample's simple format.
-            extractor: isUITesting ? FakeExtractor() : FoundationModelsExtractor()
+            extractor: isUITesting ? FakeExtractor() : FoundationModelsExtractor(),
+            asker: FoundationModelsAsker()
         )
     }
 
