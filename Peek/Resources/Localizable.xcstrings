@@ -137,6 +137,23 @@
         }
       }
     },
+    "%lld samples. Run on an iPhone with Apple Intelligence. Matches count title, day, start and room against the sample's ground truth.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld عينات. شغّلها على iPhone يدعم Apple Intelligence. تُحسب المطابقة بالعنوان واليوم ووقت البدء والقاعة مقارنةً بالإجابة الصحيحة للعينة."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld samples. Run on an iPhone with Apple Intelligence. Matches count title, day, start and room against the sample's ground truth."
+          }
+        }
+      }
+    },
     "%lld sessions found. Tap any session to see the original text.": {
       "extractionState": "manual",
       "localizations": {
@@ -783,6 +800,23 @@
         }
       }
     },
+    "Condition": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحالة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condition"
+          }
+        }
+      }
+    },
     "Confidence %@": {
       "extractionState": "manual",
       "localizations": {
@@ -796,6 +830,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Confidence %@"
+          }
+        }
+      }
+    },
+    "Conflicts": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التعارضات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conflicts"
           }
         }
       }
@@ -1157,6 +1208,23 @@
         }
       }
     },
+    "Evaluation": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقييم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evaluation"
+          }
+        }
+      }
+    },
     "Event": {
       "extractionState": "manual",
       "localizations": {
@@ -1238,6 +1306,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Everything stays on this iPhone. Peek makes no network requests, has no account and no analytics."
+          }
+        }
+      }
+    },
+    "Export CSV": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير CSV"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export CSV"
           }
         }
       }
@@ -1493,6 +1578,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low"
+          }
+        }
+      }
+    },
+    "Matched ground truth": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مطابق للإجابة الصحيحة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matched ground truth"
           }
         }
       }
@@ -1833,6 +1935,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Page %lld"
+          }
+        }
+      }
+    },
+    "Participant code, like P1": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمز المشارك، مثل P1"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Participant code, like P1"
           }
         }
       }
@@ -2194,6 +2313,23 @@
         }
       }
     },
+    "Read the task aloud, tap Start, and tap Stop when the participant says the session's title, time and room.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقرأ المهمة بصوت عالٍ، واضغط ابدأ، ثم اضغط إيقاف عندما يذكر المشارك عنوان الجلسة ووقتها وقاعتها."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the task aloud, tap Start, and tap Stop when the participant says the session's title, time and room."
+          }
+        }
+      }
+    },
     "Reading a program needs an iPhone that supports Apple Intelligence.": {
       "extractionState": "manual",
       "localizations": {
@@ -2258,6 +2394,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recognized Lines"
+          }
+        }
+      }
+    },
+    "Rejected by Swift": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرفوض من Swift"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejected by Swift"
           }
         }
       }
@@ -2347,6 +2500,40 @@
         }
       }
     },
+    "Run All Samples": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل كل العينات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run All Samples"
+          }
+        }
+      }
+    },
+    "Running…": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التشغيل…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running…"
+          }
+        }
+      }
+    },
     "Save Schedule": {
       "extractionState": "manual",
       "localizations": {
@@ -2381,6 +2568,23 @@
         }
       }
     },
+    "Seconds": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الثواني"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconds"
+          }
+        }
+      }
+    },
     "Session": {
       "extractionState": "manual",
       "localizations": {
@@ -2394,6 +2598,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Session"
+          }
+        }
+      }
+    },
+    "Sessions found": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجلسات المكتشفة"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessions found"
           }
         }
       }
@@ -2602,6 +2823,23 @@
         }
       }
     },
+    "Start": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
     "Start 30 min Before": {
       "extractionState": "manual",
       "localizations": {
@@ -2717,6 +2955,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap the star on any session to build your plan. You'll get a reminder before each one."
+          }
+        }
+      }
+    },
+    "Task: Find your next session": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المهمة: اعثر على جلستك التالية"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Task: Find your next session"
           }
         }
       }
@@ -3180,6 +3435,23 @@
         }
       }
     },
+    "Trials": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحاولات"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trials"
+          }
+        }
+      }
+    },
     "Try Again": {
       "extractionState": "manual",
       "localizations": {
@@ -3265,6 +3537,40 @@
         }
       }
     },
+    "User Test Timer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مؤقت اختبار المستخدم"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User Test Timer"
+          }
+        }
+      }
+    },
+    "Valid on first try": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صحيح من المحاولة الأولى"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valid on first try"
+          }
+        }
+      }
+    },
     "What's Next": {
       "extractionState": "manual",
       "localizations": {
@@ -3295,6 +3601,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Why Peek is asking"
+          }
+        }
+      }
+    },
+    "With Peek": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باستخدام Peek"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Peek"
+          }
+        }
+      }
+    },
+    "With the PDF": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باستخدام ملف PDF"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the PDF"
           }
         }
       }

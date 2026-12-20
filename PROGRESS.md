@@ -15,8 +15,8 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 | 7 | Ask Peek with tool calling + tests | Done |
 | 8 | Privacy manifest, security hardening, prompt-injection test, delete data | Done |
 | 9 | Design polish and accessibility | Done |
-| 10 | Evaluation harness, user-test timer, CSV | Next |
-| 11 | README, APP_STORE.md, cleanup (App Clip only if approved) | |
+| 10 | Evaluation harness, user-test timer, CSV | Done |
+| 11 | README, APP_STORE.md, cleanup (App Clip only if approved) | Next |
 
 ## How to build and test
 
@@ -64,6 +64,8 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 - **Localisation (M9):** English source, Arabic translations in `scripts/translations_ar.json`. After adding UI strings: build for the simulator, then `python3 scripts/sync_strings.py <DerivedData path>`; it rewrites `Peek/Resources/Localizable.xcstrings` and `PeekWidget/Localizable.xcstrings` and lists any key missing Arabic. (Xcode's own catalog sync only runs in the IDE.) Checked on the simulator in Arabic: RTL layout works; the door mark is pinned left-to-right because it's a logo.
 - **Accessibility:** status always icon + label; VoiceOver labels on cards ("title, room, time, starts in 8 min, starred"); countdowns update every 30 s as plain text (no live-region announcements); headers marked; Reduce Motion drops the zoom transition and onboarding animation; Increase Contrast uses high-contrast asset colors and outlined status pills; times and titles wrap instead of truncating. Haptics: selection on star, `.start` when a session begins while Home is open. Liquid Glass: `.glass` / `.glassProminent` buttons, `glassEffect` on the Ask Peek field, system tab bar.
 - **Previews:** every screen has a `#Preview` using `PreviewData` (sample program in an in-memory store), debug builds only.
+
+- **Evaluation (M10, debug builds):** Settings > Developer > Evaluation runs every bundled `eval-*` program (`Peek/Resources/EvalSamples/`) through the real import and extraction pipeline and reports sessions found, matches to the optional `eval-*.truth.json` (title, day, start, room; `Logic/Evaluation.swift`), "Check this", conflicts, rejected, first-try validity and seconds, with CSV export. Settings > Developer > User Test Timer times "Find your next session" with the PDF or with Peek per participant code; trials stay on the iPhone (`EvaluationStore`, complete file protection), export as CSV, and are wiped by Delete All Data. No results are recorded anywhere in the repo: the only sample is synthetic. Format: `docs/EVALUATION.md`.
 
 ## Needs the user
 

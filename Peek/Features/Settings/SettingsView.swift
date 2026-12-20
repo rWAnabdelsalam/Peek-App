@@ -62,6 +62,8 @@ struct SettingsView: View {
                 #if DEBUG
                 Section("Developer") {
                     NavigationLink("Ask Peek Tool Calls") { ToolCallLogView() }
+                    NavigationLink("Evaluation") { EvaluationView() }
+                    NavigationLink("User Test Timer") { UserTestTimerView() }
                 }
                 #endif
             }
@@ -86,6 +88,7 @@ struct SettingsView: View {
         try? services.scheduleService(modelContext).deleteAll()
         Task { await services.liveActivity.endAll() }
         if let url = UpcomingSnapshot.fileURL { try? FileManager.default.removeItem(at: url) }
+        EvaluationStore.deleteAll()
     }
 }
 

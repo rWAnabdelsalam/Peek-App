@@ -1,0 +1,12 @@
+{
+  "firstDay": "2026-03-10",
+  "dayCount": 2,
+  "timeZone": "Europe/London",
+  "sessions": [
+    { "title": "Opening keynote", "day": 1, "start": "09:30", "room": "Main Hall" },
+    { "title": "Type on small screens", "day": 1, "start": "10:30", "room": "Hall B" },
+    { "title": "Accessible color systems", "day": 1, "start": "11:30", "room": "Hall B" },
+    { "title": "Writing UI copy", "day": 2, "start": "09:30", "room": "Hall B" },
+    { "title": "Closing panel", "day": 2, "start": "13:00", "room": "Main Hall" }
+  ]
+}
