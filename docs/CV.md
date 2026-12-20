@@ -2,9 +2,9 @@
 
 Copy what fits. Every claim below is true of the code in this repository. There are no made-up numbers: the evaluation tables in the README stay blank until real runs fill them.
 
-Links (fill in once published):
-- Code: `https://github.com/<your-username>/peek`
-- Demo video: `docs/media/Peek-launch-video-sound.mp4` (upload it to YouTube or Vimeo, or use the GitHub Pages page)
+Links:
+- Code: https://github.com/rWAnabdelsalam/Peek-App
+- Demo page (video and features): https://rwanabdelsalam.github.io/Peek-App/
 
 ---
 
@@ -38,7 +38,7 @@ Links (fill in once published):
 
 ## Skills it shows
 
-SwiftUI · Swift 6 concurrency · Foundation Models (guided generation, tool calling) · Vision OCR · PDFKit · VisionKit · SwiftData · WidgetKit · ActivityKit (Live Activities) · App Intents · UserNotifications · Localization and RTL · Accessibility · Swift Testing and XCUITest · Product and brand design · Motion design (the launch video is rendered in code with SwiftUI and AVFoundation, with an original soundtrack synthesized in code)
+SwiftUI · Swift 6 concurrency · Foundation Models (guided generation, tool calling) · Vision OCR · PDFKit · VisionKit · SwiftData · WidgetKit · ActivityKit (Live Activities) · App Intents · UserNotifications · Localization and RTL · Accessibility · Swift Testing and XCUITest · Product and brand design · Motion design (the launch video is rendered in code with SwiftUI and AVFoundation, with an original electronic soundtrack synthesized in code)
 
 ## Honest limits (good to say if asked)
 

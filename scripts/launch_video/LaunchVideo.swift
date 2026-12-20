@@ -271,7 +271,7 @@ struct Frame: View {
             caption(step: "03", name: "Go", title: ["Know what's next.", "And *where."],
                     detail: "A countdown, the room, and your plan.", start: 11.3, end: 14.3, left: true)
             caption(step: "04", name: "Remind", title: ["A nudge before", "it *starts."],
-                    detail: "No account. Nothing leaves your iPhone.", start: 14.7, end: 17.1, left: false)
+                    detail: "No account. Nothing leaves your iPhone.", start: 14.7, end: 17.3, left: false)
             banner
 
             // 7. End card
@@ -299,7 +299,7 @@ struct Frame: View {
     }
 
     private var phone: some View {
-        let enter = spring(seg(t, 4.3, 5.4)), exit = easeIn(seg(t, 16.9, 17.45))
+        let enter = spring(seg(t, 4.3, 5.4)), exit = easeIn(seg(t, 17.05, 17.5))
         let x = keyframes(t, [(4.3, 1330), (7.6, 1330), (8.3, 590), (10.9, 590), (11.6, 1330), (14.3, 1330), (15.0, 590)])
         // Tilt a little while it travels, like a hand moving it.
         let moving = [7.6, 10.9, 14.3].map { sin(.pi * seg(t, $0, $0 + 0.7)) }.reduce(0, +)
@@ -322,7 +322,7 @@ struct Frame: View {
     }
 
     private var banner: some View {
-        let p = spring(seg(t, 15.1, 16.1)), q = easeIn(seg(t, 16.8, 17.2))
+        let p = spring(seg(t, 15.1, 16.1)), q = easeIn(seg(t, 16.95, 17.35))
         return Banner(a: a)
             .scaleEffect(0.92 + 0.08 * p)
             .opacity(min(p * 1.5, 1) * (1 - q))
@@ -330,13 +330,13 @@ struct Frame: View {
     }
 
     private var endCard: some View {
-        let p = spring(seg(t, 17.35, 18.5)), tag = easeOut(seg(t, 17.9, 18.5)), foot = easeOut(seg(t, 18.4, 19.0))
+        let p = spring(seg(t, 17.5, 18.6)), tag = easeOut(seg(t, 18.0, 18.6)), foot = easeOut(seg(t, 18.5, 19.1))
         return VStack(spacing: 30) {
             Image(nsImage: a.wordmark).resizable().renderingMode(.template).scaledToFit()
                 .foregroundStyle(Color.brand).frame(width: 260)
                 .scaleEffect(0.75 + 0.25 * p).blur(radius: (1 - min(p, 1)) * 16)
                 .opacity(min(p * 1.4, 1))
-            Kinetic(lines: ["Every program, made *clear."], t: t, start: 17.8, end: 99, size: 72, align: .center)
+            Kinetic(lines: ["Every program, made *clear."], t: t, start: 17.95, end: 99, size: 72, align: .center)
                 .opacity(tag > 0 ? 1 : 0)
             Text("For iPhone")
                 .font(.system(size: 28, weight: .semibold))
@@ -345,7 +345,7 @@ struct Frame: View {
                 .background(Color.soft, in: Capsule())
                 .opacity(foot).offset(y: (1 - foot) * 14)
         }
-        .opacity(t < 17.3 ? 0 : 1)
+        .opacity(t < 17.45 ? 0 : 1)
         .position(x: W / 2, y: H / 2)
     }
 }
