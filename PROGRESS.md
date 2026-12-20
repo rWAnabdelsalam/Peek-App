@@ -14,8 +14,8 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 | 6 | Notifications, widget, Live Activity, App Intents | Done |
 | 7 | Ask Peek with tool calling + tests | Done |
 | 8 | Privacy manifest, security hardening, prompt-injection test, delete data | Done |
-| 9 | Design polish and accessibility | Next |
-| 10 | Evaluation harness, user-test timer, CSV | |
+| 9 | Design polish and accessibility | Done |
+| 10 | Evaluation harness, user-test timer, CSV | Next |
 | 11 | README, APP_STORE.md, cleanup (App Clip only if approved) | |
 
 ## How to build and test
@@ -60,6 +60,10 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 
 - **Privacy (M8):** `PrivacyInfo.xcprivacy` in the app (no tracking, no collected data, UserDefaults reason `CA92.1` for `@AppStorage`) and in the widget (no required-reason APIs). No networking code anywhere. Camera description in English and Arabic (`Resources/InfoPlist.xcstrings`). Settings has reminder lead time, delete one event, and "Delete All Data" (events, sessions, reminders, Live Activity, widget snapshot), each behind a confirmation.
 - **Security:** imported files size/page/photo limits; `.peek` strict schema; store with complete file protection; injection guard. `Tests/ModelInjectionTests.swift` runs the real model on a program with injected instructions and checks the result equals the clean program's. It's manual: run on the iPhone with `TEST_RUNNER_PEEK_MODEL_TESTS=1 xcodebuild test ... -only-testing:PeekTests/ModelInjectionTests`.
+
+- **Localisation (M9):** English source, Arabic translations in `scripts/translations_ar.json`. After adding UI strings: build for the simulator, then `python3 scripts/sync_strings.py <DerivedData path>`; it rewrites `Peek/Resources/Localizable.xcstrings` and `PeekWidget/Localizable.xcstrings` and lists any key missing Arabic. (Xcode's own catalog sync only runs in the IDE.) Checked on the simulator in Arabic: RTL layout works; the door mark is pinned left-to-right because it's a logo.
+- **Accessibility:** status always icon + label; VoiceOver labels on cards ("title, room, time, starts in 8 min, starred"); countdowns update every 30 s as plain text (no live-region announcements); headers marked; Reduce Motion drops the zoom transition and onboarding animation; Increase Contrast uses high-contrast asset colors and outlined status pills; times and titles wrap instead of truncating. Haptics: selection on star, `.start` when a session begins while Home is open. Liquid Glass: `.glass` / `.glassProminent` buttons, `glassEffect` on the Ask Peek field, system tab bar.
+- **Previews:** every screen has a `#Preview` using `PreviewData` (sample program in an in-memory store), debug builds only.
 
 ## Needs the user
 

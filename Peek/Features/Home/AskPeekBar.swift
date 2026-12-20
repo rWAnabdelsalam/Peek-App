@@ -56,3 +56,10 @@ struct AskPeekBar: View {
         }
     }
 }
+
+#if DEBUG
+#Preview {
+    Group { if let event = PreviewData.event { AskPeekBar(event: event).padding() } }
+        .previewEnvironment()
+}
+#endif

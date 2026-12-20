@@ -106,3 +106,10 @@ struct DraftEditorView: View {
         return (components.hour ?? 0) * 60 + (components.minute ?? 0)
     }
 }
+
+#if DEBUG
+#Preview {
+    @Previewable @State var draft = PreviewData.reviewModel.drafts[0]
+    NavigationStack { DraftEditorView(draft: $draft, dayCount: 2, dayLabel: { "Day \(($0 ?? 0) + 1)" }, onDelete: {}) }
+}
+#endif

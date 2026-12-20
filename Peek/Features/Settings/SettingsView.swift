@@ -88,3 +88,7 @@ struct SettingsView: View {
         if let url = UpcomingSnapshot.fileURL { try? FileManager.default.removeItem(at: url) }
     }
 }
+
+#if DEBUG
+#Preview { SettingsView().previewEnvironment() }
+#endif

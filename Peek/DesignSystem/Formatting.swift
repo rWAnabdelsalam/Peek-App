@@ -6,9 +6,10 @@ nonisolated enum PeekFormat {
         date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, timeZone: timeZone))
     }
 
+    /// Uses the system's interval format so ranges read correctly in right-to-left languages.
     static func timeRange(_ start: Date, _ end: Date?, in timeZone: TimeZone) -> String {
-        guard let end else { return time(start, in: timeZone) }
-        return "\(time(start, in: timeZone)) – \(time(end, in: timeZone))"
+        guard let end, end > start else { return time(start, in: timeZone) }
+        return (start..<end).formatted(Date.IntervalFormatStyle(date: .omitted, time: .shortened, timeZone: timeZone))
     }
 
     static func day(_ date: Date, in timeZone: TimeZone) -> String {

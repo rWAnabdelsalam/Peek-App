@@ -12,8 +12,8 @@ struct NextSessionIntent: AppIntent {
             return .result(dialog: "You haven't starred any sessions in Peek yet.")
         }
         if let session = snapshot.current(at: now) {
-            let room = session.room.isEmpty ? "" : String(localized: " in \(session.room)")
-            return .result(dialog: "\(session.title) is on now\(room).")
+            if session.room.isEmpty { return .result(dialog: "\(session.title) is on now.") }
+            return .result(dialog: "\(session.title) is on now in \(session.room).")
         }
         guard let session = snapshot.next(after: now) else {
             return .result(dialog: "You have no more starred sessions coming up.")

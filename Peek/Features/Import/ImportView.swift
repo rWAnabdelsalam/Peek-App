@@ -135,6 +135,8 @@ struct ImportView: View {
     }
 }
 
+#if DEBUG
 #Preview {
-    ImportView().environment(AppServices.preview())
+    ImportView().previewEnvironment()
 }
+#endif

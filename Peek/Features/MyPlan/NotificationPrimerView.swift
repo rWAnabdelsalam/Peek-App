@@ -30,3 +30,7 @@ struct NotificationPrimerView: View {
         .presentationDetents([.medium])
     }
 }
+
+#if DEBUG
+#Preview { Text("Home").sheet(isPresented: .constant(true)) { NotificationPrimerView() }.previewEnvironment() }
+#endif

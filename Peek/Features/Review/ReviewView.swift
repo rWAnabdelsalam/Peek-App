@@ -137,7 +137,7 @@ struct DraftRow: View {
                 Spacer()
                 statusLabel
             }
-            Text("\(dayLabel) · \(PeekFormat.minutes(draft.startMinutes))\(draft.endMinutes.map { " – " + PeekFormat.minutes($0) } ?? "")")
+            Text(verbatim: "\(dayLabel) · \(PeekFormat.minutes(draft.startMinutes))\(draft.endMinutes.map { " – " + PeekFormat.minutes($0) } ?? "")")
                 .font(.subheadline.monospacedDigit())
             if draft.roomOptions.count > 1 {
                 HStack {
@@ -197,3 +197,10 @@ struct EventDetailsForm: View {
         }
     }
 }
+
+#if DEBUG
+#Preview {
+    NavigationStack { ReviewView(model: PreviewData.reviewModel, onSaved: {}) }
+        .previewEnvironment()
+}
+#endif

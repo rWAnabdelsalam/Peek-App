@@ -5,6 +5,7 @@ struct StatusLabel: View {
     let title: LocalizedStringKey
     let systemImage: String
     var tint: Color = .secondary
+    @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
         Label(title, systemImage: systemImage)
@@ -12,7 +13,8 @@ struct StatusLabel: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
             .foregroundStyle(tint)
-            .background(tint.opacity(0.14), in: Capsule())
+            .background(tint.opacity(contrast == .increased ? 0.28 : 0.14), in: Capsule())
+            .overlay { if contrast == .increased { Capsule().strokeBorder(tint, lineWidth: 1) } }
     }
 }
 
@@ -60,7 +62,3 @@ extension View {
     func peekCard(tint: Color? = nil) -> some View { modifier(CardBackground(tint: tint)) }
 }
 
-/// Light haptics for starring and session start, using SwiftUI's sensory feedback.
-extension View {
-    func starHaptic(trigger: Bool) -> some View { sensoryFeedback(.selection, trigger: trigger) }
-}

@@ -12,6 +12,8 @@ struct DoorMark: View {
             DoorShape(part: .light).fill(lightColor)
         }
         .aspectRatio(707.0 / 695.0, contentMode: .fit)
+        // A logo, not a direction: never mirror it in right-to-left languages.
+        .environment(\.layoutDirection, .leftToRight)
         .accessibilityHidden(true)
     }
 }

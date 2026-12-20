@@ -51,3 +51,10 @@ struct ShareProgramView: View {
         }
     }
 }
+
+#if DEBUG
+#Preview {
+    Group { if let event = PreviewData.event { ShareProgramView(event: event) } }
+        .previewEnvironment()
+}
+#endif

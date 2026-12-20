@@ -7,7 +7,7 @@ struct RecognizedLinesView: View {
     var body: some View {
         List(lines) { line in
             HStack(alignment: .firstTextBaseline, spacing: 12) {
-                Text("\(line.index)")
+                Text(verbatim: "\(line.index)")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
                     .frame(minWidth: 28, alignment: .trailing)

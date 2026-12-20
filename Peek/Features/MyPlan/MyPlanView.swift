@@ -61,3 +61,7 @@ struct MyPlanView: View {
         }
     }
 }
+
+#if DEBUG
+#Preview { MyPlanView().previewEnvironment() }
+#endif

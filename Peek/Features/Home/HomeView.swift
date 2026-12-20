@@ -10,6 +10,7 @@ struct HomeView: View {
     @Binding var showingImport: Bool
     @Namespace private var transition
     @State private var sharing = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var event: Event? { events.first { $0.id.uuidString == selectedEventID } ?? events.first }
 
@@ -37,8 +38,12 @@ struct HomeView: View {
             }
             .navigationDestination(for: UUID.self) { id in
                 if let session = event?.sessions.first(where: { $0.id == id }) {
-                    SessionDetailView(session: session)
-                        .navigationTransition(.zoom(sourceID: id, in: transition))
+                    if reduceMotion {
+                        SessionDetailView(session: session)
+                    } else {
+                        SessionDetailView(session: session)
+                            .navigationTransition(.zoom(sourceID: id, in: transition))
+                    }
                 }
             }
         }
@@ -117,6 +122,8 @@ struct HomeView: View {
             }
             .padding()
         }
+        // A gentle tap when a session starts while Home is open.
+        .sensoryFeedback(.start, trigger: board.now.map(\.id))
     }
 
     private func sectionTitle(_ title: LocalizedStringKey, systemImage: String) -> some View {
@@ -153,3 +160,7 @@ struct HomeView: View {
         .matchedTransitionSource(id: session.id, in: transition)
     }
 }
+
+#if DEBUG
+#Preview { HomeView(showingImport: .constant(false)).previewEnvironment() }
+#endif

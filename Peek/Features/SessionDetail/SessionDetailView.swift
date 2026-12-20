@@ -63,3 +63,12 @@ struct SessionDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 }
+
+#if DEBUG
+#Preview {
+    NavigationStack {
+        if let session = PreviewData.session { SessionDetailView(session: session) }
+    }
+    .previewEnvironment()
+}
+#endif

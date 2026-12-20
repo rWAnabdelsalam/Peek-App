@@ -40,3 +40,7 @@ struct OpenedURL: Identifiable {
     let url: URL
     var id: String { url.absoluteString }
 }
+
+#if DEBUG
+#Preview { RootView().previewEnvironment() }
+#endif

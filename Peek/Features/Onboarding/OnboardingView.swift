@@ -4,6 +4,7 @@ import SwiftUI
 struct OnboardingView: View {
     var onFinish: () -> Void
     @State private var page = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private struct Card: Identifiable {
         let id: Int
@@ -52,7 +53,7 @@ struct OnboardingView: View {
                 .tabViewStyle(.page(indexDisplayMode: .always))
                 Button {
                     if page < cards.count - 1 {
-                        withAnimation { page += 1 }
+                        withAnimation(reduceMotion ? nil : .default) { page += 1 }
                     } else {
                         onFinish()
                     }

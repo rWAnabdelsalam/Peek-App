@@ -29,3 +29,9 @@ struct PeekFileConfirmView: View {
         .padding(32)
     }
 }
+
+#Preview {
+    PeekFileConfirmView(file: PeekFile(schemaVersion: 1,
+        event: .init(name: "Peek Design Week", timeZone: "Europe/London", firstDay: "2026-03-10", dayCount: 2),
+        sessions: []), onAdd: {})
+}
