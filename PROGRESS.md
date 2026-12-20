@@ -7,8 +7,8 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 | # | Milestone | State |
 |---|-----------|-------|
 | 1 | Project, targets, design system, icon, onboarding, availability screens | Done |
-| 2 | Import (Photos, camera, Files, PDF), PDFKit + Vision text, debug lines view | Next |
-| 3 | @Generable extraction, Logic parsing/validation + tests, retry, chunking | |
+| 2 | Import (Photos, camera, Files, PDF), PDFKit + Vision text, debug lines view | Done |
+| 3 | @Generable extraction, Logic parsing/validation + tests, retry, chunking | Next |
 | 4 | Review, SwiftData, Home Now/Next, Session detail, My Plan | |
 | 5 | `.peek` export/import, schema validation, ShareLink, QR | |
 | 6 | Notifications, widget, Live Activity, App Intents | |
@@ -35,11 +35,16 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 - **Icon:** `Peek_icon_1024.png` was made from the image attached in chat (1254 px, resized to 1024, no alpha). Replace it with the master file if that differs. The `AppIcon` set has empty dark and tinted slots for the designer.
 - **Door mark:** `DesignSystem/DoorMark.swift` draws the door as vectors traced from the icon.
 
+- **Import (M2):** Photos picker (no library permission), VisionKit document camera, `.fileImporter` (PDF, image, `.peek`), bundled sample (`Resources/Samples/SampleProgram.txt`). PDFs use embedded text and fall back to Vision OCR when a page has under 20 characters. Rows are rebuilt from bounding boxes in `Logic/LineGrouper.swift` (columns joined with `  |  `, Arabic rows read right to left). Limits in `Services/ImportLimits.swift`: 25 MB, 40 PDF pages, 12 photos, 1 MB `.peek`.
+- **Opening from other apps:** the app declares document types for PDF, images and `.peek`, so "Open in Peek" appears in Files, WhatsApp and Mail.
+
 ## Needs the user
 
 - Preferred reverse-domain bundle ID prefix.
 - Confirm the attached image is the final icon.
 
 ## Known limits (honest)
+
+- Sharing a photo straight from the Photos app needs a Share Extension target (Photos only lists extensions). Not built yet: the spec's target list doesn't include one. Today, photos come in through the in-app Photos picker. Proposed follow-up: add a Share Extension.
 
 - Apple's on-device model does not support Arabic. Arabic programs still get OCR and time parsing, but extraction needs a supported language; otherwise sessions are added by hand.

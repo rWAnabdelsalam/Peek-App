@@ -1,0 +1,14 @@
+Peek Design Week 2026 (sample program)
+Day 1
+09:00 - 09:30  |  Registration and coffee  |  Foyer
+09:30 - 10:15  |  Opening keynote: Designing for glanceability  |  Main Hall  |  Lina Haddad
+10:30 - 11:15  |  Type on small screens  |  Hall B  |  Omar Saleh
+10:30 - 11:30  |  Workshop: Paper prototyping  |  Studio 2
+11:30 - 12:15  |  Accessible color systems  |  Hall B / Studio 1  |  Maya Chen
+12:15 - 13:30  |  Lunch  |  Courtyard
+13:30 - 14:15  |  Motion that respects Reduce Motion  |  Main Hall  |  Sam Ortiz
+14:30 - 15:30  |  Portfolio reviews  |  Studio 2
+Day 2
+9:30 AM - 10:15 AM  |  Writing UI copy people actually read  |  Hall B  |  Nour Ali
+10:30 AM - 11:30 AM  |  Workshop: Designing widgets  |  Studio 1
+1:00 PM - 1:45 PM  |  Closing panel: What's next for design tools  |  Main Hall
