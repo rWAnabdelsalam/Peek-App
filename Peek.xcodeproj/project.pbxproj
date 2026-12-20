@@ -1,0 +1,647 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		PEEC000000000000000000CD /* PeekWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = PEEC000000000000000000CA; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		PEEC0000000000000000012D = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PEEC00000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = PEEC00000000000000000066;
+			remoteInfo = PeekWidgetExtension;
+		};
+		PEEC0000000000000000012E = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PEEC00000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = PEEC00000000000000000065;
+			remoteInfo = Peek;
+		};
+		PEEC0000000000000000012F = {
+			isa = PBXContainerItemProxy;
+			containerPortal = PEEC00000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = PEEC00000000000000000065;
+			remoteInfo = Peek;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		PEEC000000000000000003FB /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				PEEC000000000000000000CD,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		PEEC000000000000000000C9 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Peek.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		PEEC000000000000000000CA = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PeekWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		PEEC000000000000000000CB = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PeekTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		PEEC000000000000000000CC = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PeekUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		PEEC0000000000000000000B = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Peek;
+			sourceTree = "<group>";
+		};
+		PEEC0000000000000000000C = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		PEEC0000000000000000000D = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PeekWidget;
+			sourceTree = "<group>";
+		};
+		PEEC0000000000000000000E = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		PEEC0000000000000000000F = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		PEEC000000000000000003F4 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PEEC000000000000000003FE = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PEEC00000000000000000408 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PEEC00000000000000000412 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		PEEC00000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				PEEC0000000000000000000B,
+				PEEC0000000000000000000C,
+				PEEC0000000000000000000D,
+				PEEC0000000000000000000E,
+				PEEC0000000000000000000F,
+				PEEC00000000000000000003,
+			);
+			sourceTree = "<group>";
+		};
+		PEEC00000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				PEEC000000000000000000C9,
+				PEEC000000000000000000CA,
+				PEEC000000000000000000CB,
+				PEEC000000000000000000CC,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		PEEC00000000000000000065 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = PEEC0000000000000000019B;
+			buildPhases = (
+				PEEC000000000000000003F3,
+				PEEC000000000000000003F4,
+				PEEC000000000000000003F5,
+				PEEC000000000000000003FB,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				PEEC00000000000000000137,
+			);
+			fileSystemSynchronizedGroups = (
+				PEEC0000000000000000000B,
+				PEEC0000000000000000000C,
+			);
+			name = Peek;
+			packageProductDependencies = (
+			);
+			productName = Peek;
+			productReference = PEEC000000000000000000C9;
+			productType = "com.apple.product-type.application";
+		};
+		PEEC00000000000000000066 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = PEEC000000000000000001A5;
+			buildPhases = (
+				PEEC000000000000000003FD,
+				PEEC000000000000000003FE,
+				PEEC000000000000000003FF,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				PEEC0000000000000000000D,
+				PEEC0000000000000000000C,
+			);
+			name = PeekWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = PeekWidgetExtension;
+			productReference = PEEC000000000000000000CA;
+			productType = "com.apple.product-type.app-extension";
+		};
+		PEEC00000000000000000067 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = PEEC000000000000000001AF;
+			buildPhases = (
+				PEEC00000000000000000407,
+				PEEC00000000000000000408,
+				PEEC00000000000000000409,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				PEEC00000000000000000138,
+			);
+			fileSystemSynchronizedGroups = (
+				PEEC0000000000000000000E,
+			);
+			name = PeekTests;
+			packageProductDependencies = (
+			);
+			productName = PeekTests;
+			productReference = PEEC000000000000000000CB;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		PEEC00000000000000000068 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = PEEC000000000000000001B9;
+			buildPhases = (
+				PEEC00000000000000000411,
+				PEEC00000000000000000412,
+				PEEC00000000000000000413,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				PEEC00000000000000000139,
+			);
+			fileSystemSynchronizedGroups = (
+				PEEC0000000000000000000F,
+			);
+			name = PeekUITests;
+			packageProductDependencies = (
+			);
+			productName = PeekUITests;
+			productReference = PEEC000000000000000000CC;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		PEEC00000000000000000001 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					PEEC00000000000000000065 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					PEEC00000000000000000066 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					PEEC00000000000000000067 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = PEEC00000000000000000065;
+					};
+					PEEC00000000000000000068 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = PEEC00000000000000000065;
+					};
+				};
+			};
+			buildConfigurationList = PEEC00000000000000000191;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ar,
+				Base,
+			);
+			mainGroup = PEEC00000000000000000002;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = PEEC00000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				PEEC00000000000000000065,
+				PEEC00000000000000000066,
+				PEEC00000000000000000067,
+				PEEC00000000000000000068,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		PEEC000000000000000003F5 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PEEC000000000000000003FF = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PEEC00000000000000000409 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PEEC00000000000000000413 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		PEEC000000000000000003F3 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PEEC000000000000000003FD = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PEEC00000000000000000407 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		PEEC00000000000000000411 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		PEEC00000000000000000137 = {
+			isa = PBXTargetDependency;
+			target = PEEC00000000000000000066;
+			targetProxy = PEEC0000000000000000012D;
+		};
+		PEEC00000000000000000138 = {
+			isa = PBXTargetDependency;
+			target = PEEC00000000000000000065;
+			targetProxy = PEEC0000000000000000012E;
+		};
+		PEEC00000000000000000139 = {
+			isa = PBXTargetDependency;
+			target = PEEC00000000000000000065;
+			targetProxy = PEEC0000000000000000012F;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		PEEC00000000000000000192 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = GY84H977WK;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PEEK_BUNDLE_PREFIX = com.gy84h977wk;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		PEEC00000000000000000193 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = GY84H977WK;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PEEK_BUNDLE_PREFIX = com.gy84h977wk;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		PEEC0000000000000000019C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Peek.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Peek-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Peek;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Peek uses the camera only when you choose to photograph an event program. The photo stays on your iPhone.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEEK_BUNDLE_PREFIX).peek";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		PEEC0000000000000000019D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Peek.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Peek-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Peek;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Peek uses the camera only when you choose to photograph an event program. The photo stays on your iPhone.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEEK_BUNDLE_PREFIX).peek";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		PEEC000000000000000001A6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = Config/PeekWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/PeekWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Peek;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEEK_BUNDLE_PREFIX).peek.widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		PEEC000000000000000001A7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = Config/PeekWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/PeekWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Peek;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEEK_BUNDLE_PREFIX).peek.widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		PEEC000000000000000001B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEEK_BUNDLE_PREFIX).peek.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Peek.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Peek";
+			};
+			name = Debug;
+		};
+		PEEC000000000000000001B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEEK_BUNDLE_PREFIX).peek.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Peek.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Peek";
+			};
+			name = Release;
+		};
+		PEEC000000000000000001BA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEEK_BUNDLE_PREFIX).peek.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Peek;
+			};
+			name = Debug;
+		};
+		PEEC000000000000000001BB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PEEK_BUNDLE_PREFIX).peek.uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Peek;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		PEEC00000000000000000191 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				PEEC00000000000000000192,
+				PEEC00000000000000000193,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		PEEC0000000000000000019B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				PEEC0000000000000000019C,
+				PEEC0000000000000000019D,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		PEEC000000000000000001A5 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				PEEC000000000000000001A6,
+				PEEC000000000000000001A7,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		PEEC000000000000000001AF = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				PEEC000000000000000001B0,
+				PEEC000000000000000001B1,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		PEEC000000000000000001B9 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				PEEC000000000000000001BA,
+				PEEC000000000000000001BB,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = PEEC00000000000000000001;
+}
