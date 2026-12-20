@@ -100,7 +100,7 @@ struct SessionLinkCard<Link: View>: View {
 struct StarButton: View {
     let isStarred: Bool
     let title: String
-    var tint: Color = .accentSoft
+    var tint: Color = .brandBlue
     let action: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
