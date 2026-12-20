@@ -1,10 +1,14 @@
 import PhotosUI
+import SwiftData
 import SwiftUI
 import UniformTypeIdentifiers
 
 /// The import sheet: Photos, camera, Files, or the bundled sample.
 struct ImportView: View {
+    /// A file or link opened from another app, imported straight away.
+    var openedURL: URL? = nil
     @Environment(AppServices.self) private var services
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @State private var model: ImportViewModel?
     @State private var photoItems: [PhotosPickerItem] = []
@@ -26,7 +30,12 @@ struct ImportView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             }
         }
-        .task { if model == nil { model = ImportViewModel(services: services) } }
+        .task {
+            guard model == nil else { return }
+            let model = ImportViewModel(services: services)
+            self.model = model
+            if let openedURL { await model.open(openedURL) }
+        }
     }
 
     @ViewBuilder
@@ -47,6 +56,11 @@ struct ImportView: View {
                     }
                     #endif
                 }
+        case .peekFile(let file):
+            PeekFileConfirmView(file: file) {
+                try ShareService.importFile(file, into: services.scheduleService(modelContext))
+                dismiss()
+            }
         case .unavailable(let status, let lines):
             ScrollView {
                 AvailabilityView(status: status, onRetry: { Task { await model.extract(lines) } },

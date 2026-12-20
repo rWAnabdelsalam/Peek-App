@@ -10,6 +10,8 @@ final class AppServices {
     let availability: any ModelAvailabilityChecking
     let importer: any ImportServicing
     let extraction: ExtractionPipeline
+    /// A `.peek` file, PDF, image or `peek://` link opened from another app, waiting to be imported.
+    var openedURL: URL?
 
     init(availability: any ModelAvailabilityChecking, importer: any ImportServicing, extractor: any ProgramExtracting) {
         self.availability = availability
@@ -44,7 +46,7 @@ final class AppServices {
     static func preview() -> AppServices { live() }
 }
 
-extension UTType {
+nonisolated extension UTType {
     /// The `.peek` program type. Its identifier follows the app's bundle ID, so it changes with `PEEK_BUNDLE_PREFIX`.
     static var peekProgram: UTType {
         UTType(exportedAs: (Bundle.main.bundleIdentifier ?? "peek") + ".program", conformingTo: .json)

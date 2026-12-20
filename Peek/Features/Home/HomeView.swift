@@ -9,6 +9,7 @@ struct HomeView: View {
     @Environment(AppServices.self) private var services
     @Binding var showingImport: Bool
     @Namespace private var transition
+    @State private var sharing = false
 
     private var event: Event? { events.first { $0.id.uuidString == selectedEventID } ?? events.first }
 
@@ -31,6 +32,9 @@ struct HomeView: View {
             .background(Color(.systemGroupedBackground))
             .navigationTitle(event?.name ?? String(localized: "Peek"))
             .toolbar { toolbar }
+            .sheet(isPresented: $sharing) {
+                if let event { ShareProgramView(event: event) }
+            }
             .navigationDestination(for: UUID.self) { id in
                 if let session = event?.sessions.first(where: { $0.id == id }) {
                     SessionDetailView(session: session)
@@ -44,6 +48,11 @@ struct HomeView: View {
         ToolbarItem(placement: .topBarTrailing) {
             Button { showingImport = true } label: { Label("Import", systemImage: "plus") }
                 .accessibilityIdentifier("home.importButton")
+        }
+        if event != nil {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { sharing = true } label: { Label("Share Program", systemImage: "square.and.arrow.up") }
+            }
         }
         if events.count > 1 {
             ToolbarItem(placement: .topBarLeading) {

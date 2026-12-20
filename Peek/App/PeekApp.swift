@@ -24,6 +24,10 @@ struct PeekApp: App {
             }
             .environment(services)
             .modelContainer(container ?? Self.fallbackContainer)
+            .onOpenURL { url in
+                hasOnboarded = true
+                services.openedURL = url
+            }
         }
     }
 }

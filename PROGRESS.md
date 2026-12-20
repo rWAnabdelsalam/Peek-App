@@ -10,8 +10,8 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 | 2 | Import (Photos, camera, Files, PDF), PDFKit + Vision text, debug lines view | Done |
 | 3 | @Generable extraction, Logic parsing/validation + tests, retry, chunking | Done |
 | 4 | Review, SwiftData, Home Now/Next, Session detail, My Plan | Done |
-| 5 | `.peek` export/import, schema validation, ShareLink, QR | Next |
-| 6 | Notifications, widget, Live Activity, App Intents | |
+| 5 | `.peek` export/import, schema validation, ShareLink, QR | Done |
+| 6 | Notifications, widget, Live Activity, App Intents | Next |
 | 7 | Ask Peek with tool calling + tests | |
 | 8 | Privacy manifest, security hardening, prompt-injection test, delete data | |
 | 9 | Design polish and accessibility | |
@@ -46,6 +46,9 @@ A fresh session can continue from this file and `CLAUDE.md` (the full spec).
 - **Storage:** SwiftData `Event` + `Session` (`Models/Schedule.swift`), store in Application Support with `FileProtectionType.complete`. UI tests use an in-memory store.
 - **Home / My Plan:** `Logic/ScheduleLogic.swift` decides on now / next / past, "still reachable" (10-minute join grace), and overlaps (missing end = 30 min). Star buttons sit on top of cards, not inside the navigation link, so they're separate VoiceOver elements.
 - **UI test note:** the import sheet can take several seconds to appear the first time on the simulator; the test waits up to 20 s.
+
+- **`.peek` files (M5):** `Logic/PeekFile.swift`. Version 1 JSON (ISO 8601 dates, IANA time zone, `firstDay` as `YYYY-MM-DD`). Decoding is strict: 1 MB cap, version checked first, unknown keys at any level rejected, values validated (time zone, dates inside the event, end after start, ID uniqueness, text length, 500 sessions). Exported UTType `$(PEEK_BUNDLE_PREFIX).peek.program`, shared with `ShareLink` through a `Transferable` (`PeekExport`). Opening a `.peek` shows what's in it, then "Add to Peek" with no AI step.
+- **QR:** zlib-compressed JSON in a `peek://import?d=…` link (the app registers the `peek` URL scheme, so the Camera app offers to open Peek). Over 2,900 bytes, the share screen says it doesn't fit and to share the file instead. Scanning needs Peek installed; without it the Camera shows nothing useful (that's what the App Clip stretch goal would solve).
 
 ## Needs the user
 

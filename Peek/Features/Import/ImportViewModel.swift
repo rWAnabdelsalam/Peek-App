@@ -9,6 +9,8 @@ final class ImportViewModel {
         case reading
         case extracting
         case review(ReviewViewModel)
+        /// A checked `.peek` program from an organiser. No AI step.
+        case peekFile(PeekFile)
         /// The model can't run. The user can still add sessions by hand.
         case unavailable(ModelStatus, [TextLine])
         case failed(String, [TextLine])
@@ -27,7 +29,20 @@ final class ImportViewModel {
         }
     }
 
+    /// Opens a file or `peek://` link handed to the app by another app or the Camera.
+    func open(_ url: URL) async {
+        if url.scheme == PeekFileCodec.urlScheme {
+            do { phase = .peekFile(try PeekFileCodec.decode(link: url)) } catch { phase = .failed(error.localizedDescription, []) }
+        } else {
+            await importFile(at: url)
+        }
+    }
+
     func run(_ input: ImportInput) async {
+        if case .peekFile(let data) = input {
+            do { phase = .peekFile(try PeekFileCodec.decode(data)) } catch { phase = .failed(error.localizedDescription, []) }
+            return
+        }
         phase = .reading
         do {
             let lines = try await services.importer.lines(for: input)
