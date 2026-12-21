@@ -90,17 +90,39 @@ Debug builds have two tools in Settings > Developer:
 - **Evaluation** runs every program in `Peek/Resources/EvalSamples/` through the real pipeline on the device and reports sessions found, matches to the ground truth (title, day, start and room), "Check this", conflicts, first-try validity and time. It exports a CSV. The format is in `docs/EVALUATION.md`.
 - **User Test Timer** times one task, "Find your next session", with the printed PDF or with Peek, per participant code. Results stay on the device and export as CSV.
 
-Results (to be filled in from real runs):
+Results from one run on a real iPhone. "Matched" means title, day, start time and room all agree with the hand-written ground truth. "Wrong, not flagged" counts found sessions that match nothing and were shown as ready, without a "Check this" or conflict flag. The 11 programs are synthetic and made for this test (`scripts/eval/make_samples.swift`); the samples and scoring were committed before the run.
 
-| Sample | Sessions in program | Found | Matched (title, day, start, room) | Check this | Conflicts | Valid on first try | Seconds |
-|---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| Sample | Type | In program | Found | Matched | Check this | Conflicts | Wrong, not flagged | Valid first try | Seconds |
+|---|---|---|---|---|---|---|---|---|---|
+| `eval-01-pdf-grid.pdf` | PDF grid, two rooms side by side | 8 | 5 | 1 | 4 | 0 | 0 | yes | 7.55 |
+| `eval-02-poster-photo.jpg` | Poster photo, 12-hour | 5 | 5 | 5 | 0 | 0 | 0 | yes | 3.88 |
+| `eval-03-screenshot.png` | Phone screenshot, card layout | 6 | 6 | 1 | 4 | 0 | 1 | no | 6.84 |
+| `eval-04-multiday.pdf` | PDF, 3 days | 9 | 9 | 9 | 0 | 1 | 0 | yes | 6.46 |
+| `eval-05-12h-times.pdf` | PDF, 12-hour incl. noon | 7 | 7 | 7 | 0 | 0 | 0 | yes | 3.71 |
+| `eval-06-dated-headings.png` | Image, date headings | 6 | 6 | 6 | 0 | 0 | 0 | yes | 3.94 |
+| `eval-07-two-rooms.pdf` | PDF, two rooms printed | 6 | 6 | 6 | 0 | 3 | 0 | yes | 3.41 |
+| `eval-08-tilted-photo.jpg` | Tilted photo | 5 | 5 | 5 | 0 | 0 | 0 | yes | 2.97 |
+| `eval-09-speakers.png` | Image, speaker lines | 6 | 5 | 5 | 3 | 0 | 0 | no | 9.18 |
+| `eval-10-two-columns.pdf` | PDF, two columns | 12 | 7 | 1 | 2 | 5 | 0 | yes | 6.92 |
+| `eval-synthetic-design-week.txt` | Plain text, 2 days | 5 | 5 | 5 | 0 | 1 | 0 | yes | 3.03 |
+| **Total (11 programs)** | | **75** | **66** | **51** | **13** | **10** | **1** | **9 of 11** | **57.89** (median 3.94) |
+
+Device: iPhone 17 · iOS version: 27.2.1 (24B156) · Date: 21 December 2026 · Raw data: [`docs/eval/peek-evaluation-2026-12-21-iphone17-ios27.2.1.csv`](docs/eval/peek-evaluation-2026-12-21-iphone17-ios27.2.1.csv)
+
+**What this shows.** 51 of 75 sessions (68%) matched exactly. On the 8 programs with one session per line or block, 48 of 49 matched. The 3 programs that put the time and the title in separate columns or blocks (the grid, the card screenshot and the two-column PDF) matched 3 of 26; most of what Peek found there was flagged "Check this" or as a conflict. Across all 66 sessions found, 1 was wrong without a flag.
+
+Run it again on a device:
+
+```bash
+TEST_RUNNER_PEEK_EVAL=1 xcodebuild test -project Peek.xcodeproj -scheme Peek -destination 'id=<device id>' -only-testing:PeekTests/EvaluationDeviceTests -allowProvisioningUpdates
+```
+
+User test (not run yet):
 
 | Participant | With the PDF (s) | With Peek (s) |
 |---|---|---|
 | | | |
 
-Device: · iOS version: · Date:
 
 ## 8. Honest limitations
 

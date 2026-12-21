@@ -18,6 +18,13 @@ Links:
 - Kept AI output trustworthy with a "the model reads, Swift decides" pipeline. Code checks the times, catches room and time conflicts, flags unclear fields as "Check this" for the user, guards against prompt injection in imported text, and limits Ask Peek's answers to tool calls over the saved schedule.
 - Shipped the full iOS surface: a SwiftData store with file protection, a Home Screen widget, a Live Activity, reminder notifications, App Intents and Siri shortcuts, and Arabic (right-to-left) and English. The app is accessible (Dynamic Type, VoiceOver, Reduce Motion) and has 70 unit tests and 2 UI tests. I also designed the brand and made the launch video.
 
+## Measured results (CV-ready)
+
+From one run on an iPhone 17, iOS 27.2.1, 21 December 2026, on 11 synthetic programs (raw data in `docs/eval/`):
+
+- Evaluated on-device AI extraction on a real iPhone: 51 of 75 sessions (68%) matched the ground truth exactly on title, day, time and room, and 48 of 49 on line-based layouts, at a median of 3.94 s per program.
+- Designed guardrails so mistakes are surfaced, not hidden: of 66 sessions extracted, only 1 wrong session reached the user without a "Check this" or conflict flag.
+
 ## What the app does
 
 1. **Import:** photos, a camera scan, a PDF, or a sample program. Several pages are read together.
