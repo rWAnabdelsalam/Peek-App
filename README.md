@@ -138,7 +138,7 @@ Raw data: [`docs/eval/`](docs/eval/), one CSV per run.
 - After the fix, 78 to 79 of 100 sessions matched across the two runs, and no found session was wrong without a flag.
 - On the 4 held-out programs, matches went from 7 to 12 of 25 in both runs. The two-days-side-by-side program went from 0 to 5 of 6.
 - The fix did not solve every column layout. The three-room grid (11) still matched 0 of 8, and the dark card screenshot (12) 1 of 5.
-- The light card screenshot (03) dropped from 1 of 6 to 0 of 6. Its lines are now read correctly, but the model's answer overflows the 8,192-token context window ("Content contains 8194 tokens"), so nothing is extracted. That is a separate bug, not fixed here.
+- The light card screenshot (03) dropped from 1 of 6 to 0 of 6. Its lines are now read correctly, but the model cites line numbers that are not in the program (for example [12, 13, 14, 15] when the lines are numbered 0 to 9), so the Swift checks reject every session, on the first try and on the retry. This is not fixed yet.
 - The held-out programs were looked at only after these runs, so later changes must be tested on new held-out programs.
 
 Run it again on a device:
