@@ -1,0 +1,12 @@
+{
+  "firstDay": "2026-10-21", "dayCount": 1, "timeZone": "America/New_York",
+  "sessions": [
+    { "title": "Welcome coffee", "day": 1, "start": "09:00", "room": "Atrium" },
+    { "title": "Opening talk: Roadmaps that work", "day": 1, "start": "09:30", "room": "Stage" },
+    { "title": "Panel: Pricing experiments", "day": 1, "start": "10:15", "room": "Stage" },
+    { "title": "Workshop: Writing specs", "day": 1, "start": "11:15", "room": "Room 4" },
+    { "title": "Lunch", "day": 1, "start": "12:00", "room": "Atrium" },
+    { "title": "Talk: Metrics that matter", "day": 1, "start": "13:00", "room": "Stage" },
+    { "title": "Wrap-up", "day": 1, "start": "14:00", "room": "Stage" }
+  ]
+}

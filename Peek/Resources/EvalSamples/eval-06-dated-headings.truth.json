@@ -1,0 +1,11 @@
+{
+  "firstDay": "2026-11-10", "dayCount": 2, "timeZone": "Europe/Dublin",
+  "sessions": [
+    { "title": "Opening remarks", "day": 1, "start": "10:00", "room": "Hall 1" },
+    { "title": "Climate data for designers", "day": 1, "start": "10:30", "room": "Hall 1" },
+    { "title": "Mapping workshop", "day": 1, "start": "13:30", "room": "Lab 2" },
+    { "title": "Sensors in the field", "day": 2, "start": "09:30", "room": "Hall 1" },
+    { "title": "Open data clinic", "day": 2, "start": "11:00", "room": "Lab 2" },
+    { "title": "Closing remarks", "day": 2, "start": "15:00", "room": "Hall 1" }
+  ]
+}

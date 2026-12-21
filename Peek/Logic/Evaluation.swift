@@ -27,6 +27,8 @@ nonisolated struct GroundTruth: Codable, Sendable {
 nonisolated struct EvalResult: Sendable, Identifiable {
     var id: String { sample }
     var sample: String
+    /// What kind of file the program was: "pdf", "image" or "text".
+    var input: String
     var sessionsFound: Int
     /// Nil when the sample has no ground truth.
     var expected: Int?
@@ -34,6 +36,9 @@ nonisolated struct EvalResult: Sendable, Identifiable {
     var checkThis: Int
     var conflicts: Int
     var rejected: Int
+    /// Found sessions that match no expected session and carry no "Check this" or conflict flag:
+    /// the errors a user would not be warned about. Nil when the sample has no ground truth.
+    var wrongUnflagged: Int?
     var firstTryValid: Bool
     var retried: Bool
     var seconds: Double
@@ -58,15 +63,21 @@ nonisolated enum EvalScoring {
 
     /// Number of expected sessions matched, each found session used at most once.
     static func matchedCount(found: [SessionDraft], expected: [GroundTruth.Expected]) -> Int {
+        found.count - unmatched(found: found, expected: expected).count
+    }
+
+    /// Found sessions left over after matching each expected session to at most one found session.
+    static func unmatched(found: [SessionDraft], expected: [GroundTruth.Expected]) -> [SessionDraft] {
         var unused = found
-        var count = 0
         for item in expected {
-            if let index = unused.firstIndex(where: { matches($0, item) }) {
-                unused.remove(at: index)
-                count += 1
-            }
+            if let index = unused.firstIndex(where: { matches($0, item) }) { unused.remove(at: index) }
         }
-        return count
+        return unused
+    }
+
+    /// Wrong sessions the user would not be warned about: unmatched and shown as ready.
+    static func wrongUnflaggedCount(found: [SessionDraft], expected: [GroundTruth.Expected]) -> Int {
+        unmatched(found: found, expected: expected).filter { $0.status == .ready }.count
     }
 }
 
@@ -82,11 +93,12 @@ nonisolated enum CSV {
     }
 
     static func evaluation(_ results: [EvalResult]) -> String {
-        make(header: ["sample", "sessions_found", "expected", "matched", "check_this", "conflicts", "rejected",
-                      "first_try_valid", "retried", "seconds", "error"],
+        make(header: ["sample", "input", "sessions_in_program", "sessions_found", "matched", "check_this", "conflicts",
+                      "rejected_by_swift", "wrong_unflagged", "first_try_valid", "retried", "seconds", "error"],
              rows: results.map { r in
-                 [r.sample, "\(r.sessionsFound)", r.expected.map(String.init) ?? "", r.matched.map(String.init) ?? "",
-                  "\(r.checkThis)", "\(r.conflicts)", "\(r.rejected)", r.firstTryValid ? "yes" : "no", r.retried ? "yes" : "no",
+                 [r.sample, r.input, r.expected.map(String.init) ?? "", "\(r.sessionsFound)", r.matched.map(String.init) ?? "",
+                  "\(r.checkThis)", "\(r.conflicts)", "\(r.rejected)", r.wrongUnflagged.map(String.init) ?? "",
+                  r.firstTryValid ? "yes" : "no", r.retried ? "yes" : "no",
                   String(format: "%.2f", r.seconds), r.error ?? ""]
              })
     }

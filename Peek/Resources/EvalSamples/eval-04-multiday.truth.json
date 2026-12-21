@@ -1,0 +1,14 @@
+{
+  "firstDay": "2026-07-06", "dayCount": 3, "timeZone": "Europe/Lisbon",
+  "sessions": [
+    { "title": "Introduction to service design", "day": 1, "start": "09:00", "room": "Room A" },
+    { "title": "Stakeholder mapping", "day": 1, "start": "11:00", "room": "Room B" },
+    { "title": "Field visit briefing", "day": 1, "start": "14:00", "room": "Room A" },
+    { "title": "Journey mapping", "day": 2, "start": "09:00", "room": "Room A" },
+    { "title": "Service blueprints", "day": 2, "start": "11:00", "room": "Room B" },
+    { "title": "Field visit", "day": 2, "start": "14:00", "room": "City Library" },
+    { "title": "Prototyping services", "day": 3, "start": "09:30", "room": "Room A" },
+    { "title": "Final presentations", "day": 3, "start": "12:00", "room": "Room A" },
+    { "title": "Closing reception", "day": 3, "start": "15:00", "room": "Terrace" }
+  ]
+}

@@ -26,6 +26,30 @@ struct EvaluationTests {
         #expect(EvalScoring.matchedCount(found: found, expected: expected) == 1)
     }
 
+    @Test func wrongUnflaggedCountsOnlyReadyLeftovers() {
+        var flagged = draft("Made-up session", day: 0, start: 600, rooms: [])
+        flagged.issues = [.multipleRooms]
+        let found = [draft("Lunch", day: 0, start: 735, rooms: []), draft("Wrong time lunch", day: 0, start: 800, rooms: []), flagged]
+        let expected = [GroundTruth.Expected(title: "Lunch", day: 1, start: "12:15", room: nil)]
+        #expect(EvalScoring.matchedCount(found: found, expected: expected) == 1)
+        #expect(EvalScoring.wrongUnflaggedCount(found: found, expected: expected) == 1)
+    }
+
+    @Test func everyEvalSampleHasValidTruth() throws {
+        let samples = EvaluationRunner.samples()
+        #expect(samples.count >= 10)
+        for url in samples {
+            let truthURL = url.deletingPathExtension().appendingPathExtension("truth.json")
+            let truth = try JSONDecoder().decode(GroundTruth.self, from: Data(contentsOf: truthURL))
+            #expect(truth.context != nil, "\(url.lastPathComponent)")
+            #expect(!truth.sessions.isEmpty, "\(url.lastPathComponent)")
+            for session in truth.sessions {
+                #expect(TimeParser.parseTime(session.start) != nil, "\(url.lastPathComponent): \(session.start)")
+                #expect((1...truth.dayCount).contains(session.day), "\(url.lastPathComponent): day \(session.day)")
+            }
+        }
+    }
+
     @Test func csvQuotesFields() {
         let csv = CSV.make(header: ["a", "b"], rows: [["x,y", "say \"hi\""]])
         #expect(csv == "a,b\n\"x,y\",\"say \"\"hi\"\"\"\n")

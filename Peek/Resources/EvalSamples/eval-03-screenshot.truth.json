@@ -1,0 +1,11 @@
+{
+  "firstDay": "2026-09-12", "dayCount": 1, "timeZone": "Europe/Amsterdam",
+  "sessions": [
+    { "title": "Registration", "day": 1, "start": "09:30", "room": "Lobby" },
+    { "title": "State of CSS", "day": 1, "start": "10:00", "room": "Auditorium" },
+    { "title": "Testing that matters", "day": 1, "start": "10:45", "room": "Room 2" },
+    { "title": "Coffee break", "day": 1, "start": "11:30", "room": null },
+    { "title": "Building with Web Components", "day": 1, "start": "11:45", "room": "Auditorium" },
+    { "title": "Lightning talks", "day": 1, "start": "12:30", "room": "Room 2" }
+  ]
+}

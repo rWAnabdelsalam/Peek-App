@@ -1,0 +1,10 @@
+{
+  "firstDay": "2026-06-05", "dayCount": 1, "timeZone": "Europe/London",
+  "sessions": [
+    { "title": "Doors open & welcome", "day": 1, "start": "18:00", "room": "Courtyard" },
+    { "title": "Live screen printing", "day": 1, "start": "18:30", "room": "Studio 3" },
+    { "title": "Artist talk: Mira Osei", "day": 1, "start": "19:15", "room": "Main Room" },
+    { "title": "Zine swap", "day": 1, "start": "20:00", "room": "Library" },
+    { "title": "Closing DJ set", "day": 1, "start": "20:45", "room": "Courtyard" }
+  ]
+}

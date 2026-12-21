@@ -1,0 +1,10 @@
+{
+  "firstDay": "2027-03-07", "dayCount": 1, "timeZone": "Europe/Rome",
+  "sessions": [
+    { "title": "Meet at the north gate", "day": 1, "start": "08:30", "room": "North Gate" },
+    { "title": "Light and shadow walk", "day": 1, "start": "09:00", "room": "Old Town" },
+    { "title": "Coffee stop", "day": 1, "start": "10:30", "room": "Café Lumen" },
+    { "title": "Street portraits", "day": 1, "start": "11:00", "room": "Market Square" },
+    { "title": "Review and edit session", "day": 1, "start": "12:15", "room": "Studio 5" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "firstDay": "2026-10-08", "dayCount": 1, "timeZone": "Europe/Madrid",
+  "sessions": [
+    { "title": "Check-in", "day": 1, "start": "08:30", "room": "Foyer" },
+    { "title": "Opening keynote", "day": 1, "start": "09:00", "room": "Hall A" },
+    { "title": "Designing trust", "day": 1, "start": "09:45", "room": "Hall A" },
+    { "title": "Rapid usability tests", "day": 1, "start": "09:45", "room": "Hall B" },
+    { "title": "Coffee break", "day": 1, "start": "10:30", "room": "Foyer" },
+    { "title": "Service maps", "day": 1, "start": "11:00", "room": "Hall B" },
+    { "title": "Ethics in AI products", "day": 1, "start": "11:45", "room": "Hall A" },
+    { "title": "Lunch", "day": 1, "start": "12:30", "room": "Foyer" },
+    { "title": "Design ops at scale", "day": 1, "start": "13:30", "room": "Hall A" },
+    { "title": "Typography deep dive", "day": 1, "start": "13:30", "room": "Hall B" },
+    { "title": "Inclusive research", "day": 1, "start": "14:15", "room": "Hall B" },
+    { "title": "Closing panel", "day": 1, "start": "15:00", "room": "Hall A" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "firstDay": "2026-11-28", "dayCount": 1, "timeZone": "Europe/London",
+  "sessions": [
+    { "title": "Bike repair basics", "day": 1, "start": "10:00", "room": "Garage" },
+    { "title": "Composting at home", "day": 1, "start": "11:00", "room": "Room 1" },
+    { "title": "Lunch", "day": 1, "start": "12:00", "room": "Hall" },
+    { "title": "Sewing for beginners", "day": 1, "start": "13:00", "room": "Room 3" },
+    { "title": "Seed swap", "day": 1, "start": "14:00", "room": "Hall" },
+    { "title": "Closing circle", "day": 1, "start": "15:00", "room": "Garden" }
+  ]
+}

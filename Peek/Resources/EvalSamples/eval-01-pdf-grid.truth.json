@@ -1,0 +1,13 @@
+{
+  "firstDay": "2026-05-14", "dayCount": 1, "timeZone": "Europe/Berlin",
+  "sessions": [
+    { "title": "Keynote: Calm technology", "day": 1, "start": "09:00", "room": "Hall A" },
+    { "title": "Designing for voice", "day": 1, "start": "10:00", "room": "Hall A" },
+    { "title": "Data visualisation basics", "day": 1, "start": "10:00", "room": "Hall B" },
+    { "title": "Motion with purpose", "day": 1, "start": "11:00", "room": "Hall A" },
+    { "title": "Inclusive forms", "day": 1, "start": "11:00", "room": "Hall B" },
+    { "title": "Lunch", "day": 1, "start": "12:00", "room": null },
+    { "title": "Prototyping with AI", "day": 1, "start": "13:00", "room": "Hall A" },
+    { "title": "Research on a budget", "day": 1, "start": "13:00", "room": "Hall B" }
+  ]
+}
