@@ -1,0 +1,11 @@
+{
+  "firstDay": "2026-10-24", "dayCount": 2, "timeZone": "Europe/Lisbon",
+  "sessions": [
+    { "title": "Sketching the city", "day": 1, "start": "10:00", "room": "Rooftop" },
+    { "title": "Ink techniques", "day": 1, "start": "12:00", "room": "Room 1" },
+    { "title": "Portfolio reviews", "day": 1, "start": "15:00", "room": "Room 2" },
+    { "title": "Children's books today", "day": 2, "start": "10:30", "room": "Room 1" },
+    { "title": "Risograph printing", "day": 2, "start": "13:00", "room": "Print lab" },
+    { "title": "Farewell drinks", "day": 2, "start": "16:00", "room": "Rooftop" }
+  ]
+}

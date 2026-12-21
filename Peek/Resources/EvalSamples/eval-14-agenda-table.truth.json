@@ -1,0 +1,11 @@
+{
+  "firstDay": "2026-11-09", "dayCount": 1, "timeZone": "Europe/Copenhagen",
+  "sessions": [
+    { "title": "Opening", "day": 1, "start": "09:00", "room": "Auditorium" },
+    { "title": "FHIR in practice", "day": 1, "start": "09:30", "room": "Room 201" },
+    { "title": "Privacy by design", "day": 1, "start": "10:30", "room": "Room 202" },
+    { "title": "Funding open source", "day": 1, "start": "11:30", "room": "Auditorium" },
+    { "title": "Clinical data pipelines", "day": 1, "start": "13:00", "room": "Room 201" },
+    { "title": "Closing keynote", "day": 1, "start": "14:00", "room": "Auditorium" }
+  ]
+}

@@ -344,4 +344,99 @@ do {
     writePDF(Doc(width: 612, height: 792, pages: [items]), "eval-10-two-columns.pdf")
 }
 
+// MARK: Held-out column layouts (11-14). Made before the column-layout fix and not used to tune it.
+
+// 11 PDF grid with three rooms
+do {
+    var items: [Item] = [
+        .text("Maker Faire Workshops", x: 50, y: 50, size: 24, weight: .bold),
+        .text("Saturday 16 May 2026  ·  Utrecht", x: 50, y: 86, size: 13, color: grey),
+        .text("Time", x: 50, y: 136, size: 12, weight: .semibold),
+        .text("Studio 1", x: 160, y: 136, size: 12, weight: .semibold),
+        .text("Studio 2", x: 310, y: 136, size: 12, weight: .semibold),
+        .text("Studio 3", x: 460, y: 136, size: 12, weight: .semibold),
+        .line(50, 156, 580, 156, width: 1.5),
+    ]
+    let grid: [(String, String, String, String)] = [
+        ("10:00", "Soldering 101", "Laser cutting", "Kids coding"),
+        ("11:30", "Arduino basics", "Wood joinery", "3D printing"),
+        ("14:00", "Repair café", "Textile hacking", "—"),
+    ]
+    for (i, r) in grid.enumerated() {
+        let y = 170 + CGFloat(i) * 50
+        items.append(.text(r.0, x: 50, y: y, size: 12, mono: true))
+        items.append(.text(r.1, x: 160, y: y, size: 12))
+        items.append(.text(r.2, x: 310, y: y, size: 12))
+        items.append(.text(r.3, x: 460, y: y, size: 12))
+        items.append(.line(50, y + 34, 580, y + 34, color: NSColor(white: 0.8, alpha: 1)))
+    }
+    writePDF(Doc(width: 612, height: 792, pages: [items]), "eval-11-grid-three-rooms.pdf")
+}
+
+// 12 Dark-mode app screenshot: time column on the left, title and room stacked on the right
+do {
+    let white = NSColor.white, dim = NSColor(white: 0.62, alpha: 1)
+    var items: [Item] = [
+        .text("9:41", x: 70, y: 40, size: 34, weight: .semibold, color: white),
+        .text("Game Dev Jam", x: 70, y: 180, size: 70, weight: .bold, color: white),
+        .text("Friday 20 November 2026", x: 70, y: 280, size: 36, color: dim),
+    ]
+    let list = [("13:00", "Theme reveal", "Main stage"), ("13:30", "Team forming", "Atrium"), ("15:00", "Pixel art crash course", "Room 3"),
+                ("17:00", "Sound design for games", "Room 5"), ("19:00", "Pizza and playtests", "Atrium")]
+    for (i, l) in list.enumerated() {
+        let y = 380 + CGFloat(i) * 210
+        items.append(.rect(40, y, 1100, 180, color: NSColor(white: 0.14, alpha: 1), radius: 40))
+        items.append(.text(l.0, x: 90, y: y + 62, size: 44, weight: .bold, color: NSColor(calibratedRed: 0.55, green: 0.65, blue: 1, alpha: 1), mono: true))
+        items.append(.text(l.1, x: 320, y: y + 36, size: 42, weight: .semibold, color: white))
+        items.append(.text(l.2, x: 320, y: y + 100, size: 34, color: dim))
+    }
+    writeImage(bitmap(Doc(width: 1180, height: 2556, background: .black, pages: [items])), "eval-12-dark-cards.png", jpeg: false)
+}
+
+// 13 Two days side by side, as an image
+do {
+    var items: [Item] = [
+        .text("Illustration Weekend", x: 70, y: 60, size: 56, weight: .bold),
+        .text("Porto", x: 70, y: 136, size: 30, color: grey),
+        .text("Saturday 24 October 2026", x: 70, y: 230, size: 32, weight: .semibold),
+        .text("Sunday 25 October 2026", x: 760, y: 230, size: 32, weight: .semibold),
+        .line(730, 230, 730, 760, color: NSColor(white: 0.8, alpha: 1), width: 2),
+    ]
+    let sat = [("10:00", "Sketching the city", "Rooftop"), ("12:00", "Ink techniques", "Room 1"), ("15:00", "Portfolio reviews", "Room 2")]
+    let sun = [("10:30", "Children's books today", "Room 1"), ("13:00", "Risograph printing", "Print lab"), ("16:00", "Farewell drinks", "Rooftop")]
+    for (i, d) in sat.enumerated() {
+        items.append(.text("\(d.0)  \(d.1)", x: 70, y: 300 + CGFloat(i) * 140, size: 30))
+        items.append(.text(d.2, x: 100, y: 345 + CGFloat(i) * 140, size: 26, color: grey))
+    }
+    for (i, d) in sun.enumerated() {
+        items.append(.text("\(d.0)  \(d.1)", x: 760, y: 300 + CGFloat(i) * 140, size: 30))
+        items.append(.text(d.2, x: 790, y: 345 + CGFloat(i) * 140, size: 26, color: grey))
+    }
+    writeImage(bitmap(Doc(width: 1440, height: 820, pages: [items])), "eval-13-days-side-by-side.png", jpeg: false)
+}
+
+// 14 Agenda table with four columns: time, session, room, speaker
+do {
+    var items: [Item] = [
+        .text("Open Source Health Summit", x: 40, y: 50, size: 22, weight: .bold),
+        .text("Monday 9 November 2026  ·  Copenhagen", x: 40, y: 84, size: 12, color: grey),
+        .text("Time", x: 40, y: 130, size: 11, weight: .semibold),
+        .text("Session", x: 130, y: 130, size: 11, weight: .semibold),
+        .text("Room", x: 350, y: 130, size: 11, weight: .semibold),
+        .text("Speaker", x: 450, y: 130, size: 11, weight: .semibold),
+        .line(40, 148, 572, 148, width: 1.2),
+    ]
+    let rowsList = [("09:00", "Opening", "Auditorium", "Freja Holm"), ("09:30", "FHIR in practice", "Room 201", "Omar Haddad"),
+                    ("10:30", "Privacy by design", "Room 202", "Ines Duarte"), ("11:30", "Funding open source", "Auditorium", "Panel"),
+                    ("13:00", "Clinical data pipelines", "Room 201", "Ken Watanabe"), ("14:00", "Closing keynote", "Auditorium", "Mette Lund")]
+    for (i, r) in rowsList.enumerated() {
+        let y = 160 + CGFloat(i) * 30
+        items.append(.text(r.0, x: 40, y: y, size: 11, mono: true))
+        items.append(.text(r.1, x: 130, y: y, size: 11))
+        items.append(.text(r.2, x: 350, y: y, size: 11))
+        items.append(.text(r.3, x: 450, y: y, size: 11, color: grey))
+    }
+    writePDF(Doc(width: 612, height: 792, pages: [items]), "eval-14-agenda-table.pdf")
+}
+
 print("done")

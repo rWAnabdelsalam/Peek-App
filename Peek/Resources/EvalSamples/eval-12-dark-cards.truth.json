@@ -1,0 +1,10 @@
+{
+  "firstDay": "2026-11-20", "dayCount": 1, "timeZone": "Europe/Warsaw",
+  "sessions": [
+    { "title": "Theme reveal", "day": 1, "start": "13:00", "room": "Main stage" },
+    { "title": "Team forming", "day": 1, "start": "13:30", "room": "Atrium" },
+    { "title": "Pixel art crash course", "day": 1, "start": "15:00", "room": "Room 3" },
+    { "title": "Sound design for games", "day": 1, "start": "17:00", "room": "Room 5" },
+    { "title": "Pizza and playtests", "day": 1, "start": "19:00", "room": "Atrium" }
+  ]
+}
