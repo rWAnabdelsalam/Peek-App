@@ -4,7 +4,7 @@
 
 Peek turns a confusing event program (a PDF, a poster photo or a screenshot) into a clear view of what you can still catch, when, and where. It reads the program on your iPhone with Apple's on-device model, checks every session against the printed text, and puts your next session on the Lock Screen.
 
-**Demo:** https://rwanabdelsalam.github.io/Peek-App/ (the 20-second launch video, with sound: [docs/media/Peek-launch-video-sound.mp4](docs/media/Peek-launch-video-sound.mp4))
+**Demo:** [Peek landing page](https://rwanabdelsalam.github.io/Peek-App/) · [Watch the launch video](docs/media/Peek-launch-video-sound.mp4)
 
 | Import | Check | Go |
 |---|---|---|
