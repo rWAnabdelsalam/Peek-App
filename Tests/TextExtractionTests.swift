@@ -21,6 +21,46 @@ struct LineGrouperTests {
         #expect(rows[1].text == "11:00")
     }
 
+    @Test func sideBySideColumnsAreReadOneAfterTheOther() {
+        let rows = LineGrouper.rows(from: [
+            piece("08:30 Check-in", x: 0.08, y: 0.80), piece("12:30 Lunch", x: 0.54, y: 0.80),
+            piece("09:00 Keynote", x: 0.08, y: 0.70), piece("13:30 Panel", x: 0.54, y: 0.70),
+        ])
+        #expect(rows.map(\.text) == ["08:30 Check-in", "09:00 Keynote", "12:30 Lunch", "13:30 Panel"])
+    }
+
+    @Test func roomGridBecomesOneLinePerSession() {
+        let rows = LineGrouper.rows(from: [
+            piece("Time", x: 0.1, y: 0.80), piece("Hall A", x: 0.33, y: 0.80), piece("Hall B", x: 0.64, y: 0.80),
+            piece("10:00", x: 0.1, y: 0.70), piece("Voice", x: 0.33, y: 0.70), piece("Data", x: 0.64, y: 0.70),
+            piece("11:00", x: 0.1, y: 0.60), piece("Forms —", x: 0.33, y: 0.60),
+            piece("12:00", x: 0.1, y: 0.50), piece("Lunch", x: 0.55, y: 0.50),
+        ])
+        #expect(rows.map(\.text) == ["Time  |  Hall A  |  Hall B", "10:00  |  Voice  |  Hall A", "10:00  |  Data  |  Hall B",
+                                     "11:00  |  Forms  |  Hall A", "12:00  |  Lunch"])
+    }
+
+    @Test func fieldTableIsLeftAsIs() {
+        let rows = LineGrouper.rows(from: [
+            piece("Time", x: 0.1, y: 0.80), piece("Session", x: 0.3, y: 0.80), piece("Room", x: 0.6, y: 0.80),
+            piece("09:00", x: 0.1, y: 0.70), piece("Opening", x: 0.3, y: 0.70), piece("Auditorium", x: 0.6, y: 0.70),
+        ])
+        #expect(rows.map(\.text) == ["Time  |  Session  |  Room", "09:00  |  Opening  |  Auditorium"])
+    }
+
+    @Test func roomPrintedUnderTheTitleJoinsItsSession() {
+        let rows = LineGrouper.rows(from: [
+            piece("09:30  Registration", x: 0.07, y: 0.80), piece("Lobby", x: 0.24, y: 0.765),
+            piece("Wednesday 11 November", x: 0.05, y: 0.70),
+        ])
+        #expect(rows.map(\.text) == ["09:30  Registration  |  Lobby", "Wednesday 11 November"])
+    }
+
+    @Test func nothingJoinsALineThatIsOnlyATime() {
+        let rows = LineGrouper.rows(from: [piece("9:41", x: 0.05, y: 0.96), piece("example.com/schedule", x: 0.1, y: 0.93)])
+        #expect(rows.map(\.text) == ["9:41", "example.com/schedule"])
+    }
+
     @Test func arabicRowsReadFromTheRight() {
         let rows = LineGrouper.rows(from: [
             piece("القاعة أ", x: 0.05, y: 0.5),
