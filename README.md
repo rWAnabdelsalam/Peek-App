@@ -4,6 +4,8 @@
 
 Peek turns a confusing event program (a PDF, a poster photo or a screenshot) into a clear view of what you can still catch, when, and where. It reads the program on your iPhone with Apple's on-device model, checks every session against the printed text, and puts your next session on the Lock Screen.
 
+> **Language support:** Peek reads programs in English only for now. Reading Arabic programs is not working yet; we are working on it. The app's own interface is available in English and Arabic.
+
 **Demo:** [Peek landing page](https://rwanabdelsalam.github.io/Peek-App/) · [Watch the launch video](docs/media/Peek-launch-video-sound.mp4)
 
 | Import | Check | Go |
@@ -51,7 +53,7 @@ Workshops, university events, art weeks and small conferences often share their 
 - Dynamic Type everywhere: titles and times wrap instead of truncating.
 - Status is always an icon plus a word, never color alone. Increase Contrast uses high-contrast brand colors.
 - Reduce Motion removes the zoom transitions and onboarding animation.
-- English and Arabic, with a right-to-left layout. Apple's on-device model does not support Arabic yet, so Arabic programs are read and time-parsed, and sessions are added by hand.
+- Interface in English and Arabic, with a right-to-left layout. Reading programs works in English only for now. Arabic text is recognized correctly, but Apple's on-device model does not support Arabic yet, so Peek cannot find the sessions in an Arabic program. Reading Arabic programs is in progress.
 
 ## 6. Architecture
 
@@ -158,7 +160,7 @@ User test (not run yet):
 
 - Reading programs needs an iPhone that supports Apple Intelligence, with it turned on. Other iPhones can import `.peek` files and add sessions by hand.
 - OCR on blurry, angled or low-contrast photos misses text. Peek shows what it read so you can compare, but it can't read what isn't legible.
-- The model reads English and other supported languages, not Arabic.
+- Programs are read in English only for now. Arabic programs are not read yet, because Apple's on-device model does not support Arabic. This feature is in progress.
 - The Live Activity doesn't advance to the next session on its own: there is no push server, so it moves on when Peek is opened or a Shortcuts automation runs.
 - No live updates from organisers. A changed program means a new `.peek` file or a new import.
 - Sharing straight from the Photos app needs a Share Extension, which isn't built yet. Use the in-app Photos picker.

@@ -49,7 +49,7 @@ SwiftUI · Swift 6 concurrency · Foundation Models (guided generation, tool cal
 
 ## Honest limits (good to say if asked)
 
-- Peek doesn't read Arabic programs yet: the on-device model can't read Arabic. The app's own interface is fully in Arabic.
+- Peek reads programs in English only for now. Reading Arabic programs is in progress: Arabic text is recognized correctly, but Apple's on-device model doesn't support Arabic yet. The app's own interface is fully in Arabic.
 - There is no Share Extension yet, so a file can't be sent to Peek from another app.
 - The Live Activity updates when the app refreshes it, not on its own.
 - It isn't on the App Store yet, because publishing needs a paid Apple Developer membership.
