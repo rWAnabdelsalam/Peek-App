@@ -49,6 +49,17 @@ struct ValidationTests {
                 .failure(.startTimeNotInSource(title: "Opening keynote", time: "13:00")))
     }
 
+    @Test func findsTheRoomPrintedUnderTheTitle() throws {
+        let lines = ["10:00-10:35", "Designing for Real People", "Room A", "10:50-11:30", "From Sketch to Prototype", "Room B"]
+            .enumerated().map { TextLine(index: $0.offset, text: $0.element, page: 1, confidence: 1, box: nil) }
+        let stacked = ExtractionValidator(lines: lines, context: validator.context)
+        let first = try stacked.validate(raw("Designing for Real People", start: "10:00", rooms: ["Room A"], lines: [0, 1])).get()
+        #expect(first.room == "Room A")
+        // The next session's room is past the next time, so it is not used.
+        let wrong = try stacked.validate(raw("Designing for Real People", start: "10:00", rooms: ["Room B"], lines: [0, 1])).get()
+        #expect(wrong.room == nil)
+    }
+
     @Test func dropsInventedRoomsAndSpeakers() throws {
         let draft = try validator.validate(raw("Opening keynote", start: "09:00", rooms: ["Room 999"],
                                                speakers: ["Someone Else"], lines: [1])).get()

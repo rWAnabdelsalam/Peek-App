@@ -69,11 +69,13 @@ nonisolated struct ExtractionValidator {
             else if end.minutes - start.minutes > Self.maxDurationMinutes { issues.append(.tooLong) }
         }
 
-        // Rooms and speakers must be in the text. Never invent them.
+        // Rooms and speakers must be in the text. Never invent them. They may be printed on the lines under
+        // the cited ones (time, title, then room), up to the next line with a time or a day heading.
+        let nearby = TimeParser.normalizeForMatching(sourceText + "\n" + linesBelow(indices.last ?? 0).map(\.text).joined(separator: "\n"))
         var rooms: [String] = []
         for field in raw.rooms {
             for room in Self.split(field) {
-                if Self.appears(room, in: normalizedSource) {
+                if Self.appears(room, in: nearby) {
                     if !rooms.contains(where: { TimeParser.normalizeForMatching($0) == TimeParser.normalizeForMatching(room) }) {
                         rooms.append(room)
                     }
@@ -85,9 +87,9 @@ nonisolated struct ExtractionValidator {
         if rooms.count > 1 { issues.append(.multipleRooms) }
         var speakers: [String] = []
         for speaker in raw.speakers.map({ $0.trimmingCharacters(in: .whitespaces) }) where !speaker.isEmpty {
-            if Self.appears(speaker, in: normalizedSource) { speakers.append(speaker) } else { issues.append(.speakerNotInSource(speaker)) }
+            if Self.appears(speaker, in: nearby) { speakers.append(speaker) } else { issues.append(.speakerNotInSource(speaker)) }
         }
-        let track = raw.track.flatMap { Self.appears($0, in: normalizedSource) ? $0 : nil }
+        let track = raw.track.flatMap { Self.appears($0, in: nearby) ? $0 : nil }
 
         // Day: printed by the model, else the nearest heading above the session, else the only day.
         var dayIndex = raw.day.flatMap { TimeParser.dayIndex(fromPrinted: $0, context: context) }
@@ -106,6 +108,16 @@ nonisolated struct ExtractionValidator {
             roomOptions: rooms, room: rooms.count == 1 ? rooms[0] : nil, startOptions: startOptions,
             speakers: speakers, track: track, sourceLineIndices: indices, sourceText: sourceText, issues: issues
         ))
+    }
+
+    /// Up to two lines right after `lineIndex` that belong to the same session: no time, not a day heading.
+    func linesBelow(_ lineIndex: Int) -> [TextLine] {
+        var result: [TextLine] = []
+        for line in lines where line.index > lineIndex {
+            if result.count == 2 || !TimeParser.findTimes(in: line.text).isEmpty || TimeParser.isDayHeading(line.text, context: context) { break }
+            result.append(line)
+        }
+        return result
     }
 
     /// The day of the closest heading line above `lineIndex`.
