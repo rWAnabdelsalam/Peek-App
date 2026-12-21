@@ -90,26 +90,56 @@ Debug builds have two tools in Settings > Developer:
 - **Evaluation** runs every program in `Peek/Resources/EvalSamples/` through the real pipeline on the device and reports sessions found, matches to the ground truth (title, day, start and room), "Check this", conflicts, first-try validity and time. It exports a CSV. The format is in `docs/EVALUATION.md`.
 - **User Test Timer** times one task, "Find your next session", with the printed PDF or with Peek, per participant code. Results stay on the device and export as CSV.
 
-Results from one run on a real iPhone. "Matched" means title, day, start time and room all agree with the hand-written ground truth. "Wrong, not flagged" counts found sessions that match nothing and were shown as ready, without a "Check this" or conflict flag. The 11 programs are synthetic and made for this test (`scripts/eval/make_samples.swift`); the samples and scoring were committed before the run.
+All runs are on a real iPhone 17, iOS 27.2.1 (24B156), on 21 December 2026. "Matched" means title, day, start time and room all agree with the hand-written ground truth. "Wrong, not flagged" counts found sessions that match nothing and were shown as ready, with no "Check this" or conflict flag. The programs are synthetic and made for this test (`scripts/eval/make_samples.swift`). Each set of samples was committed before the runs that used it.
 
-| Sample | Type | In program | Found | Matched | Check this | Conflicts | Wrong, not flagged | Valid first try | Seconds |
+**How the runs were done.**
+1. 11 programs (01–10 and the plain-text sample) were measured at commit 4f189f3.
+2. The worst layouts were grids, cards and two-column pages. To test a fix for them fairly, 4 more column-layout programs (11–14) were made and committed before the fix and never used to tune it. They were measured once with the old code (b588426).
+3. The line-grouping fix (849981e) changes how text is put back into lines. It reads side-by-side columns one after the other, turns a grid with rooms as column headers into one line per session with its room, and joins a room printed under a title to that session. The model and the Swift checks did not change.
+4. After the fix, all 15 programs were run twice. Both runs are reported. The model's output varies between runs even with the same code: the poster photo scored 5 of 5 at 4f189f3 and 0 of 5 at b588426.
+
+Sessions matched per program:
+
+| Sample | Type | In program | Before (4f189f3) | Before (b588426) | After, run 1 | After, run 2 |
+|---|---|---|---|---|---|---|
+| `eval-01-pdf-grid.pdf` | PDF grid, rooms as columns | 8 | 1 | 1 | 7 | 7 |
+| `eval-02-poster-photo.jpg` | Poster photo, 12-hour | 5 | 5 | 0 | 4 | 4 |
+| `eval-03-screenshot.png` | Phone screenshot, cards | 6 | 1 | 1 | 0 | 0 |
+| `eval-04-multiday.pdf` | PDF, 3 days | 9 | 9 | 9 | 9 | 9 |
+| `eval-05-12h-times.pdf` | PDF, 12-hour incl. noon | 7 | 7 | 7 | 7 | 7 |
+| `eval-06-dated-headings.png` | Image, date headings | 6 | 6 | 6 | 6 | 6 |
+| `eval-07-two-rooms.pdf` | PDF, two rooms printed | 6 | 6 | 6 | 6 | 6 |
+| `eval-08-tilted-photo.jpg` | Tilted photo | 5 | 5 | 5 | 5 | 5 |
+| `eval-09-speakers.png` | Image, speaker lines | 6 | 5 | 5 | 6 | 5 |
+| `eval-10-two-columns.pdf` | PDF, two page columns | 12 | 1 | 1 | 12 | 12 |
+| `eval-11-grid-three-rooms.pdf` | PDF grid, three rooms (held out) | 8 | – | 0 | 0 | 0 |
+| `eval-12-dark-cards.png` | Dark screenshot, cards (held out) | 5 | – | 1 | 1 | 1 |
+| `eval-13-days-side-by-side.png` | Two days side by side (held out) | 6 | – | 0 | 5 | 5 |
+| `eval-14-agenda-table.pdf` | Four-column table (held out) | 6 | – | 6 | 6 | 6 |
+| `eval-synthetic-design-week.txt` | Plain text, 2 days | 5 | 5 | 5 | 5 | 5 |
+
+Totals:
+
+| Run | Programs | In program | Found | Matched | Check this | Conflicts | Wrong, not flagged | Valid first try | Median s |
 |---|---|---|---|---|---|---|---|---|---|
-| `eval-01-pdf-grid.pdf` | PDF grid, two rooms side by side | 8 | 5 | 1 | 4 | 0 | 0 | yes | 7.55 |
-| `eval-02-poster-photo.jpg` | Poster photo, 12-hour | 5 | 5 | 5 | 0 | 0 | 0 | yes | 3.88 |
-| `eval-03-screenshot.png` | Phone screenshot, card layout | 6 | 6 | 1 | 4 | 0 | 1 | no | 6.84 |
-| `eval-04-multiday.pdf` | PDF, 3 days | 9 | 9 | 9 | 0 | 1 | 0 | yes | 6.46 |
-| `eval-05-12h-times.pdf` | PDF, 12-hour incl. noon | 7 | 7 | 7 | 0 | 0 | 0 | yes | 3.71 |
-| `eval-06-dated-headings.png` | Image, date headings | 6 | 6 | 6 | 0 | 0 | 0 | yes | 3.94 |
-| `eval-07-two-rooms.pdf` | PDF, two rooms printed | 6 | 6 | 6 | 0 | 3 | 0 | yes | 3.41 |
-| `eval-08-tilted-photo.jpg` | Tilted photo | 5 | 5 | 5 | 0 | 0 | 0 | yes | 2.97 |
-| `eval-09-speakers.png` | Image, speaker lines | 6 | 5 | 5 | 3 | 0 | 0 | no | 9.18 |
-| `eval-10-two-columns.pdf` | PDF, two columns | 12 | 7 | 1 | 2 | 5 | 0 | yes | 6.92 |
-| `eval-synthetic-design-week.txt` | Plain text, 2 days | 5 | 5 | 5 | 0 | 1 | 0 | yes | 3.03 |
-| **Total (11 programs)** | | **75** | **66** | **51** | **13** | **10** | **1** | **9 of 11** | **57.89** (median 3.94) |
+| Before, 4f189f3 | 01–10 + text | 75 | 66 | 51 | 13 | 10 | 1 | 9 of 11 | 3.94 |
+| Before, b588426 | 01–10 + text | 75 | 66 | 46 | 18 | 10 | 1 | 9 of 11 | 4.00 |
+| Before, b588426 | 11–14 held out | 25 | 11 | 7 | 1 | 3 | 0 | 2 of 4 | 4.98 |
+| After, run 1 | 01–10 + text | 75 | 67 | 67 | 0 | 5 | 0 | 9 of 11 | 4.82 |
+| After, run 2 | 01–10 + text | 75 | 66 | 66 | 0 | 5 | 0 | 9 of 11 | 4.81 |
+| After, run 1 | 11–14 held out | 25 | 13 | 12 | 1 | 0 | 0 | 1 of 4 | 6.14 |
+| After, run 2 | 11–14 held out | 25 | 16 | 12 | 4 | 0 | 0 | 1 of 4 | 9.18 |
+| After, run 1 | all 15 | 100 | 80 | 79 | 1 | 5 | 0 | 10 of 15 | 5.88 |
+| After, run 2 | all 15 | 100 | 82 | 78 | 4 | 5 | 0 | 10 of 15 | 5.35 |
 
-Device: iPhone 17 · iOS version: 27.2.1 (24B156) · Date: 21 December 2026 · Raw data: [`docs/eval/peek-evaluation-2026-12-21-iphone17-ios27.2.1.csv`](docs/eval/peek-evaluation-2026-12-21-iphone17-ios27.2.1.csv)
+Raw data: [`docs/eval/`](docs/eval/), one CSV per run.
 
-**What this shows.** 51 of 75 sessions (68%) matched exactly. On the 8 programs with one session per line or block, 48 of 49 matched. The 3 programs that put the time and the title in separate columns or blocks (the grid, the card screenshot and the two-column PDF) matched 3 of 26; most of what Peek found there was flagged "Check this" or as a conflict. Across all 66 sessions found, 1 was wrong without a flag.
+**What this shows.**
+- After the fix, 78 to 79 of 100 sessions matched across the two runs, and no found session was wrong without a flag.
+- On the 4 held-out programs, matches went from 7 to 12 of 25 in both runs. The two-days-side-by-side program went from 0 to 5 of 6.
+- The fix did not solve every column layout. The three-room grid (11) still matched 0 of 8, and the dark card screenshot (12) 1 of 5.
+- The light card screenshot (03) dropped from 1 of 6 to 0 of 6. Its lines are now read correctly, but the model's answer overflows the 8,192-token context window ("Content contains 8194 tokens"), so nothing is extracted. That is a separate bug, not fixed here.
+- The held-out programs were looked at only after these runs, so later changes must be tested on new held-out programs.
 
 Run it again on a device:
 

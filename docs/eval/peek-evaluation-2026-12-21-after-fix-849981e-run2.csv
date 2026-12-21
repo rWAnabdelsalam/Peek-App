@@ -1,0 +1,16 @@
+sample,input,sessions_in_program,sessions_found,matched,check_this,conflicts,rejected_by_swift,wrong_unflagged,first_try_valid,retried,seconds,error
+eval-01-pdf-grid.pdf,pdf,8,7,7,0,0,0,0,yes,no,5.12,
+eval-02-poster-photo.jpg,image,5,4,4,0,0,1,0,no,yes,8.25,
+eval-03-screenshot.png,image,6,0,0,0,0,0,0,no,no,7.06,Peek couldn't find any sessions it could check against the program. You can add sessions by hand.
+eval-04-multiday.pdf,pdf,9,9,9,0,1,0,0,yes,no,7.89,
+eval-05-12h-times.pdf,pdf,7,7,7,0,0,0,0,yes,no,4.48,
+eval-06-dated-headings.png,image,6,6,6,0,0,0,0,yes,no,4.81,
+eval-07-two-rooms.pdf,pdf,6,6,6,0,3,0,0,yes,no,4.17,
+eval-08-tilted-photo.jpg,image,5,5,5,0,0,0,0,yes,no,4.11,
+eval-09-speakers.png,image,6,5,5,0,0,0,0,yes,no,4.12,
+eval-10-two-columns.pdf,pdf,12,12,12,0,0,0,0,yes,no,7.85,
+eval-11-grid-three-rooms.pdf,pdf,8,3,0,3,0,0,0,no,yes,11.51,
+eval-12-dark-cards.png,image,5,2,1,1,0,2,0,no,yes,8.94,
+eval-13-days-side-by-side.png,image,6,5,5,0,0,1,0,no,yes,9.41,
+eval-14-agenda-table.pdf,pdf,6,6,6,0,0,0,0,yes,no,5.35,
+eval-synthetic-design-week.txt,text,5,5,5,0,1,0,0,yes,no,3.74,

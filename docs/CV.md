@@ -20,10 +20,10 @@ Links:
 
 ## Measured results (CV-ready)
 
-From one run on an iPhone 17, iOS 27.2.1, 21 December 2026, on 11 synthetic programs (raw data in `docs/eval/`):
+From runs on an iPhone 17, iOS 27.2.1, 21 December 2026, on 15 synthetic programs with hand-written ground truth (raw data in `docs/eval/`):
 
-- Evaluated on-device AI extraction on a real iPhone: 51 of 75 sessions (68%) matched the ground truth exactly on title, day, time and room, and 48 of 49 on line-based layouts, at a median of 3.94 s per program.
-- Designed guardrails so mistakes are surfaced, not hidden: of 66 sessions extracted, only 1 wrong session reached the user without a "Check this" or conflict flag.
+- Evaluated on-device AI schedule extraction on a real iPhone: after a layout fix, 78 to 79 of 100 sessions matched exactly on title, day, time and room across two runs, with 0 wrong sessions shown without a "Check this" or conflict flag.
+- Rebuilt how OCR and PDF text is grouped into lines for grids and multi-column pages, and tested it on held-out programs made before the fix: matches rose from 7 to 12 of 25.
 
 ## What the app does
 
